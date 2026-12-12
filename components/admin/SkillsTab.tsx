@@ -23,13 +23,13 @@ export default function SkillsTab({
   if (!resumeData) return null
 
   const skillCategories = [
-    { key: 'languages', label: 'Programming Languages', color: 'text-[#007acc]' },
+    { key: 'languages', label: 'Programming Languages', color: 'text-[var(--workspace-accent-text)]' },
     { key: 'frameworks', label: 'Frameworks & Libraries', color: 'text-[#4ec9b0]' },
     { key: 'databases', label: 'Databases', color: 'text-[#d2a8ff]' },
     { key: 'technologies', label: 'Technologies & Tools', color: 'text-[#ffa657]' },
     { key: 'versionControl', label: 'Version Control', color: 'text-[#f85149]' },
     { key: 'methodologies', label: 'Methodologies', color: 'text-[#56d364]' },
-    { key: 'standards', label: 'Standards & Protocols', color: 'text-[#8b949e]' }
+    { key: 'standards', label: 'Standards & Protocols', color: 'text-[var(--vscode-text-muted)]' }
   ] as const
 
   const addSkill = (category: keyof ResumeData['skills'], skill: string) => {
@@ -59,12 +59,12 @@ export default function SkillsTab({
             <Code className="w-5 h-5" />
             {label}
           </h3>
-          <span className="text-sm text-[#8b949e]">{skills.length} skills</span>
+          <span className="text-sm text-[var(--vscode-text-muted)]">{skills.length} skills</span>
         </div>
         
         <div className="flex flex-wrap gap-2 mb-4">
           {skills.map((skill, index) => (
-            <Badge key={index} className="bg-[#21262d] text-[#007acc] border-[#30363d] flex items-center gap-1">
+            <Badge key={index} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] flex items-center gap-1">
               {skill}
               <button
                 onClick={() => removeSkill(category, index)}
@@ -79,7 +79,7 @@ export default function SkillsTab({
         <div className="flex gap-2">
           <Input
             placeholder={`Add ${label.toLowerCase()}...`}
-            className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 flex-1"
+            className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 flex-1"
             onKeyPress={(e) => {
               if (e.key === 'Enter') {
                 addSkill(category, e.currentTarget.value)
@@ -96,7 +96,7 @@ export default function SkillsTab({
                 input.value = ''
               }
             }}
-            className="bg-[#007acc] hover:bg-[#4ec9b0] text-white"
+            className="workspace-primary"
           >
             <Plus className="w-4 h-4" />
           </Button>
@@ -106,15 +106,15 @@ export default function SkillsTab({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[#30363d] shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[#30363d]">
-        <CardTitle className="text-[#d4d4d4] flex items-center gap-3 text-xl">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#007acc] to-[#4ec9b0] rounded-lg flex items-center justify-center">
+    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[var(--vscode-border)] shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[var(--vscode-border)]">
+        <CardTitle className="text-[var(--vscode-text)] flex items-center gap-3 text-xl">
+          <div className="w-8 h-8 bg-[var(--workspace-selection)] rounded-lg flex items-center justify-center">
             <Code className="w-4 h-4 text-white" />
           </div>
           Technical Skills
         </CardTitle>
-        <CardDescription className="text-[#8b949e] text-base">
+        <CardDescription className="text-[var(--vscode-text-muted)] text-base">
           Organize your technical skills by category
         </CardDescription>
       </CardHeader>
@@ -130,9 +130,9 @@ export default function SkillsTab({
           ))}
         </div>
         
-        <div className="mt-8 p-4 bg-[#0d1117] border border-[#30363d] rounded-lg">
-          <h3 className="text-lg font-semibold text-[#d4d4d4] mb-2">Quick Add Skills</h3>
-          <p className="text-sm text-[#8b949e] mb-4">
+        <div className="mt-8 p-4 bg-[var(--vscode-bg)] border border-[var(--vscode-border)] rounded-lg">
+          <h3 className="text-lg font-semibold text-[var(--vscode-text)] mb-2">Quick Add Skills</h3>
+          <p className="text-sm text-[var(--vscode-text-muted)] mb-4">
             Add multiple skills at once, separated by commas
           </p>
           <div className="space-y-2">
@@ -140,7 +140,7 @@ export default function SkillsTab({
               <div key={key} className="flex gap-2">
                 <Input
                   placeholder={`${label} (comma-separated)`}
-                  className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 flex-1"
+                  className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 flex-1"
                   onKeyPress={(e) => {
                     if (e.key === 'Enter') {
                       const skills = e.currentTarget.value.split(',').map(s => s.trim()).filter(s => s)
@@ -159,7 +159,7 @@ export default function SkillsTab({
                       input.value = ''
                     }
                   }}
-                  className="bg-[#007acc] hover:bg-[#4ec9b0] text-white"
+                  className="workspace-primary"
                 >
                   <Plus className="w-4 h-4" />
                 </Button>

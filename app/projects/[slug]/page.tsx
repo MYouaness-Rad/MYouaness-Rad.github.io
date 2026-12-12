@@ -1,3 +1,4 @@
+import { projectSlugs } from "@/lib/commands/catalog"
 // Client component for project details
 import ProjectDetailClient from "./ProjectDetailClient"
 
@@ -6,15 +7,7 @@ export async function generateStaticParams() {
   // For static export, we need to define all possible project slugs
   // These match the slug field in backend resume.json
   // Note: In production, any slug not in this list will automatically serve 404.html
-  return [
-    { slug: 'turris-erp' },
-    { slug: 'entityconnect' },
-    { slug: 'abgadya' },
-    { slug: 'storyverse' },
-    { slug: 'rogers-motors' },
-    { slug: 'job-tracker-pro' },
-    { slug: 'medical-rep' },
-  ]
+  return projectSlugs.map(slug => ({ slug }))
 }
 
 export default function ProjectDetailPage() {

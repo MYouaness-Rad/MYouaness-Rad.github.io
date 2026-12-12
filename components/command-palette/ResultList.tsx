@@ -2,23 +2,22 @@
 
 import { memo } from "react"
 import { Search } from "lucide-react"
-import { SearchResult } from "./types"
-import { groupResultsByCategory } from "./grouping"
+import type { GroupedResults, SearchResult } from "./types"
 import { CategoryHeader } from "./CategoryHeader"
 import { ResultRow } from "./ResultRow"
 
 // Stable results list wrapper - isolates re-renders with category grouping
 export const ResultList = memo(function ResultList({
-  results,
+  groups,
   selectedIndex,
   onSelect,
 }: {
-  results: SearchResult[]
+  groups: GroupedResults[]
   selectedIndex: number
   onSelect: (result: SearchResult) => void
 }) {
   // Empty state
-  if (results.length === 0) {
+  if (groups.length === 0) {
     return (
       <div className="p-8 text-center text-[var(--sidebar-text-muted)]">
         <Search size={32} className="mx-auto mb-3 opacity-50" />
@@ -28,17 +27,14 @@ export const ResultList = memo(function ResultList({
     )
   }
 
-  // Group results by category (Raycast-style)
-  const grouped = groupResultsByCategory(results)
-
   return (
-    <div className="max-h-96 overflow-y-auto scrollbar-thin">
-      {grouped.map((group, groupIndex) => {
+    <div>
+      {groups.map((group, groupIndex) => {
         // Calculate the starting index for results in this group
         // (previous groups' results only, headers don't count)
         let resultIndexOffset = 0
         for (let i = 0; i < groupIndex; i++) {
-          resultIndexOffset += grouped[i].results.length
+          resultIndexOffset += groups[i].results.length
         }
 
         return (

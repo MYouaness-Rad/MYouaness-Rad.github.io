@@ -84,27 +84,27 @@ export default function CertificationsTab({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[#30363d] shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[#30363d]">
-        <CardTitle className="text-[#d4d4d4] flex items-center gap-3 text-xl">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#007acc] to-[#4ec9b0] rounded-lg flex items-center justify-center">
+    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[var(--vscode-border)] shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[var(--vscode-border)]">
+        <CardTitle className="text-[var(--vscode-text)] flex items-center gap-3 text-xl">
+          <div className="w-8 h-8 bg-[var(--workspace-selection)] rounded-lg flex items-center justify-center">
             <Award className="w-4 h-4 text-white" />
           </div>
           Certifications
         </CardTitle>
-        <CardDescription className="text-[#8b949e] text-base">
+        <CardDescription className="text-[var(--vscode-text-muted)] text-base">
           Manage your professional certifications and credentials
         </CardDescription>
       </CardHeader>
       <CardContent className="p-8">
         <div className="space-y-6">
           {resumeData.certifications.map((cert, index) => (
-            <div key={index} className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 hover:border-[#007acc] transition-all duration-200">
+            <div key={index} className="bg-[var(--vscode-bg)] border border-[var(--vscode-border)] rounded-xl p-6 hover:border-[var(--workspace-accent-text)] transition-all duration-200">
               {editingCertification === index ? (
                 // Edit Mode
                 <div className="space-y-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-[#007acc] flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-[var(--workspace-accent-text)] flex items-center gap-2">
                       <Edit className="w-4 h-4" />
                       Editing Certification
                     </h3>
@@ -113,7 +113,7 @@ export default function CertificationsTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingCertification(null)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <X className="w-4 h-4 mr-1" />
                         Cancel
@@ -131,76 +131,76 @@ export default function CertificationsTab({
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Certification Name</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Certification Name</label>
                       <Input
                         value={cert.name}
                         onChange={createArrayHandler(index, 'name')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., AWS Certified Solutions Architect"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Issuing Organization</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Issuing Organization</label>
                       <Input
                         value={cert.issuer}
                         onChange={createArrayHandler(index, 'issuer')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., Amazon Web Services"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Status</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Status</label>
                       <Input
                         value={cert.status || ""}
                         onChange={createArrayHandler(index, 'status')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., Active, Expired, In Progress"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Date</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Date</label>
                       <Input
                         value={cert.date || ""}
                         onChange={createArrayHandler(index, 'date')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., 2023-06"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Verification URL</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Verification URL</label>
                       <Input
                         value={cert.verify || ""}
                         onChange={createArrayHandler(index, 'verify')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="https://verify.example.com/certificate/123"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Color (Hex)</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Color (Hex)</label>
                       <Input
                         value={cert.color || ""}
                         onChange={createArrayHandler(index, 'color')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="#007acc"
                       />
                     </div>
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Description</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Description</label>
                     <Textarea
                       value={cert.description || ""}
                       onChange={createArrayHandler(index, 'description')}
-                      className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] min-h-[100px]"
+                      className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] min-h-[100px]"
                       placeholder="Describe the certification and its value..."
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Skills Covered</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Skills Covered</label>
                     <div className="flex flex-wrap gap-2 mb-2">
                       {cert.skills?.map((skill, skillIndex) => (
-                        <Badge key={skillIndex} className="bg-[#21262d] text-[#007acc] border-[#30363d] flex items-center gap-1">
+                        <Badge key={skillIndex} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] flex items-center gap-1">
                           {skill}
                           <button
                             onClick={() => removeSkill(index, skillIndex)}
@@ -214,7 +214,7 @@ export default function CertificationsTab({
                     <div className="flex gap-2">
                       <Input
                         placeholder="Add skill (press Enter)"
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 flex-1"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 flex-1"
                         onKeyPress={(e) => {
                           if (e.key === 'Enter') {
                             addSkill(index, e.currentTarget.value)
@@ -231,7 +231,7 @@ export default function CertificationsTab({
                             input.value = ''
                           }
                         }}
-                        className="bg-[#007acc] hover:bg-[#4ec9b0] text-white"
+                        className="workspace-primary"
                       >
                         <Plus className="w-4 h-4" />
                       </Button>
@@ -251,11 +251,11 @@ export default function CertificationsTab({
                           <Award className="w-4 h-4 text-white" />
                         </div>
                         <div>
-                          <h3 className="text-lg font-semibold text-[#d4d4d4]">{cert.name}</h3>
-                          <p className="text-[#007acc] font-medium">{cert.issuer}</p>
+                          <h3 className="text-lg font-semibold text-[var(--vscode-text)]">{cert.name}</h3>
+                          <p className="text-[var(--workspace-accent-text)] font-medium">{cert.issuer}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-4 text-sm text-[#8b949e]">
+                      <div className="flex items-center gap-4 text-sm text-[var(--vscode-text-muted)]">
                         {cert.status && <span>Status: {cert.status}</span>}
                         {cert.date && <span>Date: {cert.date}</span>}
                       </div>
@@ -265,7 +265,7 @@ export default function CertificationsTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingCertification(index)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
@@ -282,13 +282,13 @@ export default function CertificationsTab({
                   </div>
                   
                   {cert.description && (
-                    <p className="text-[#8b949e] mb-4">{cert.description}</p>
+                    <p className="text-[var(--vscode-text-muted)] mb-4">{cert.description}</p>
                   )}
                   
                   {cert.skills && cert.skills.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-4">
                       {cert.skills.map((skill, skillIndex) => (
-                        <Badge key={skillIndex} className="bg-[#21262d] text-[#007acc] border-[#30363d] hover:bg-[#007acc] hover:text-[#0d1117] transition-colors">
+                        <Badge key={skillIndex} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] hover:bg-[var(--workspace-accent)] hover:text-[#0d1117] transition-colors">
                           {skill}
                         </Badge>
                       ))}
@@ -300,7 +300,7 @@ export default function CertificationsTab({
                       href={cert.verify} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="text-[#007acc] hover:text-[#4ec9b0] text-sm underline"
+                      className="text-[var(--workspace-accent-text)] hover:text-[#4ec9b0] text-sm underline"
                     >
                       Verify Certificate
                     </a>
@@ -312,7 +312,7 @@ export default function CertificationsTab({
           
           <Button
             onClick={addCertification}
-            className="w-full bg-gradient-to-r from-[#007acc] to-[#4ec9b0] hover:from-[#4ec9b0] hover:to-[#007acc] text-white h-12"
+            className="w-full workspace-primary h-12"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Certification

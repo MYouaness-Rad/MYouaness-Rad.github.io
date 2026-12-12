@@ -21,14 +21,14 @@ export function SaveStatusIndicator({
   const getStatusIcon = () => {
     switch (status) {
       case 'saving':
-        return <Loader2 className="w-4 h-4 animate-spin text-blue-500" />
+        return <Loader2 className="w-4 h-4 animate-spin text-[var(--workspace-accent-text)]" />
       case 'saved':
-        return <CheckCircle className="w-4 h-4 text-green-500" />
+        return <CheckCircle className="w-4 h-4 text-[var(--workspace-accent-text)]" />
       case 'error':
-        return <AlertCircle className="w-4 h-4 text-red-500" />
+        return <AlertCircle className="w-4 h-4 text-[var(--vscode-error)]" />
       default:
         return hasUnsavedChanges ? (
-          <Save className="w-4 h-4 text-yellow-500" />
+          <Save className="w-4 h-4 text-[var(--workspace-accent-text)]" />
         ) : null
     }
   }
@@ -46,24 +46,11 @@ export function SaveStatusIndicator({
     }
   }
 
-  const getStatusColor = () => {
-    switch (status) {
-      case 'saving':
-        return 'text-blue-600'
-      case 'saved':
-        return 'text-green-600'
-      case 'error':
-        return 'text-red-600'
-      default:
-        return hasUnsavedChanges ? 'text-yellow-600' : 'text-gray-600'
-    }
-  }
-
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
-      <div className="flex items-center gap-1">
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+      <div className="flex items-center gap-1" role="status">
         {getStatusIcon()}
-        <span className={`text-sm font-medium ${getStatusColor()}`}>
+        <span className={`text-sm font-medium ${status === "error" ? "text-[var(--vscode-error)]" : "text-[var(--vscode-text-muted)]"}`}>
           {getStatusText()}
         </span>
       </div>
@@ -71,7 +58,7 @@ export function SaveStatusIndicator({
       {hasUnsavedChanges && status === 'idle' && onSaveNow && (
         <button
           onClick={onSaveNow}
-          className="px-2 py-1 text-xs bg-blue-500 hover:bg-blue-600 text-white rounded transition-colors"
+          className="workspace-primary min-h-11 px-3 text-xs rounded transition-colors"
         >
           Save Now
         </button>

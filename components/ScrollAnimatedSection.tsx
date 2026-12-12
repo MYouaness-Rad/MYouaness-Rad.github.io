@@ -18,7 +18,7 @@ const ScrollAnimatedSection = memo(function ScrollAnimatedSection({
   className = '',
   threshold = 0.1
 }: ScrollAnimatedSectionProps) {
-  const { elementRef, isVisible } = useScrollAnimation({
+  const { elementRef, isVisible } = useScrollAnimation<HTMLDivElement>({
     threshold,
     delay,
     triggerOnce: true

@@ -8,15 +8,7 @@ import TechnologiesSection from "@/components/TechnologiesSection"
 import EducationSection from "@/components/EducationSection"
 import CertificationsSection from "@/components/CertificationsSection"
 import ContactSection from "@/components/ContactSection"
-// import AnalyticsDashboard from "@/components/next-release/AnalyticsDashboard" // TODO: Next release
-// import ProfessionalMetrics from "@/components/next-release/ProfessionalMetrics" // TODO: Next release
-// import InteractiveDemo from "@/components/next-release/InteractiveDemo" // TODO: Next release
-// import TestimonialsSection from "@/components/next-release/TestimonialsSection" // TODO: Next release
-// import CaseStudiesSection from "@/components/next-release/CaseStudiesSection" // TODO: Next release
-// import EnhancedContactSection from "@/components/next-release/EnhancedContactSection" // TODO: Next release
-// import SmartRecommendations from "@/components/next-release/SmartRecommendations" // TODO: Next release
-// import SkillAssessment from "@/components/next-release/SkillAssessment" // TODO: Next release
-import ScrollAnimatedSection from "@/components/ScrollAnimatedSection"
+import EditorDocument from "@/components/EditorDocument"
 import { useResumeData } from "@/hooks/useResumeData"
 
 const Resume = memo(() => {
@@ -104,150 +96,34 @@ const Resume = memo(() => {
     )
   }
   return (
-    <div className="flex flex-col transition-all duration-300">
-      <section 
-        id="hero" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="fade" delay={200}>
-          <HeroSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
+    <div className="portfolio-documents">
+      <section id="hero" className="workspace-hero-section">
+        <HeroSection resumeData={resumeData} />
       </section>
 
-      <section 
-        id="projects" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="slideUp" delay={100}>
-          <ProjectsSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
-      </section>
+      <EditorDocument id="projects" title="Projects" symbol="recentProjects">
+        <ProjectsSection resumeData={resumeData} />
+      </EditorDocument>
 
-      <section 
-        id="experience" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="slideLeft" delay={150}>
-          <ExperienceSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
-      </section>
+      <EditorDocument id="experience" title="Professional Experience" type="class" symbol="CareerJourney">
+        <ExperienceSection resumeData={resumeData} />
+      </EditorDocument>
 
-      <section 
-        id="technologies" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="scale" delay={100}>
-          <TechnologiesSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
-      </section>
+      <EditorDocument id="technologies" title="Technology Stack" symbol="techStack">
+        <TechnologiesSection resumeData={resumeData} />
+      </EditorDocument>
 
-      <section 
-        id="education" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="slideRight" delay={200}>
-          <EducationSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
-      </section>
+      <EditorDocument id="education" title="Education" type="class" symbol="Education">
+        <EducationSection resumeData={resumeData} />
+      </EditorDocument>
 
-      <section 
-        id="certifications" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="slideUp" delay={100}>
-          <CertificationsSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
-      </section>
+      <EditorDocument id="certifications" title="Certifications" symbol="certifications">
+        <CertificationsSection resumeData={resumeData} />
+      </EditorDocument>
 
-      {/* TODO: Next release - Analytics Dashboard */}
-      {/* <section 
-        id="analytics" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="fade" delay={200}>
-          <AnalyticsDashboard />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Professional Metrics */}
-      {/* <section 
-        id="metrics" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="slideUp" delay={150}>
-          <ProfessionalMetrics />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Interactive Demo */}
-      {/* <section 
-        id="demo" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="fade" delay={200}>
-          <InteractiveDemo />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Testimonials */}
-      {/* <section 
-        id="testimonials" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="slideUp" delay={150}>
-          <TestimonialsSection />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Case Studies */}
-      {/* <section 
-        id="case-studies" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="fade" delay={200}>
-          <CaseStudiesSection />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Smart Recommendations */}
-      {/* <section 
-        id="recommendations" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="slideUp" delay={150}>
-          <SmartRecommendations />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Skill Assessment */}
-      {/* <section 
-        id="assessment" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="fade" delay={200}>
-          <SkillAssessment />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      {/* TODO: Next release - Enhanced Contact Section */}
-      {/* <section 
-        id="contact" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-secondary)] devtool-section-secondary"
-      >
-        <ScrollAnimatedSection animationType="scale" delay={300}>
-          <EnhancedContactSection />
-        </ScrollAnimatedSection>
-      </section> */}
-
-      <section 
-        id="contact" 
-        className="py-20 px-4 md:px-8 bg-[var(--bg-primary-gradient)] devtool-section-primary"
-      >
-        <ScrollAnimatedSection animationType="scale" delay={300}>
-          <ContactSection resumeData={resumeData} />
-        </ScrollAnimatedSection>
-      </section>
-
+      <EditorDocument id="contact" title="Contact" type="function" symbol="getInTouch">
+        <ContactSection resumeData={resumeData} />
+      </EditorDocument>
     </div>
   )
 })

@@ -1,3 +1,4 @@
+import { useWorkspace } from "@/context/WorkspaceContext"
 import { GraduationCap, Calendar, Building } from "lucide-react"
 
 interface ResumeData {
@@ -5,7 +6,7 @@ interface ResumeData {
     degree: string
     institution: string
     year: string
-    gpa: string
+    gpa?: string
   }>
 }
 
@@ -14,28 +15,19 @@ interface EducationSectionProps {
 }
 
 export default function EducationSection({ resumeData }: EducationSectionProps) {
+  const workspace = useWorkspace()
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="text-center mb-12 sm:mb-16">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 text-[var(--vscode-text)]">
-          <span className="font-mono text-[var(--vscode-blue)]">class</span>{" "}
-          <span className="text-[var(--vscode-green)]">Education</span>
-        </h2>
-        <p className="max-w-xl mx-auto font-mono text-sm sm:text-base text-[var(--vscode-text-muted)]">
-          // Academic foundation in computer science and technology
-        </p>
-      </div>
-
+    <div className="min-w-0">
       {/* Education cards */}
       <div className="grid gap-6 sm:gap-8">
         {resumeData.education.map((edu, index) => (
           <div
             key={index}
             id={`education-${index}`}
-            className="rounded-lg p-6 sm:p-8 border transition-all duration-300 group opacity-100 translate-y-0 scroll-mt-24"
+            data-workspace-highlight={workspace.highlight === `education-${index}` || undefined}
+            className="editor-panel p-4 sm:p-6 scroll-mt-16"
             style={{
-              backgroundColor: "var(--card)",
+              backgroundColor: "var(--vscode-sidebar)",
               borderColor: "var(--vscode-border)",
               transitionDelay: `${index * 200}ms`,
               transitionDuration: "600ms",
@@ -45,12 +37,9 @@ export default function EducationSection({ resumeData }: EducationSectionProps) 
               {/* Icon */}
               <div className="flex-shrink-0">
                 <div
-                  className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
-                  style={{
-                    background: `linear-gradient(to bottom right, var(--vscode-blue), var(--vscode-green))`,
-                  }}
+                  className="editor-file-icon flex size-11 items-center justify-center"
                 >
-                  <GraduationCap className="w-6 h-6 sm:w-8 sm:h-8 text-[var(--vscode-text)]" />
+                  <GraduationCap className="size-5" />
                 </div>
               </div>
 

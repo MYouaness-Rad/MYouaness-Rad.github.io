@@ -7,7 +7,7 @@ interface AuthContextProps {
   isAuthenticated: boolean
   username: string | null
   token: string | null
-  login: (username: string, password: string) => Promise<boolean>
+  login: (username: string, password: string, signal?: AbortSignal) => Promise<boolean>
   logout: () => void
   showAuthTerminal: boolean
   openAuthTerminal: () => void
@@ -22,10 +22,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setToken] = useState<string | null>(null)
   const [showAuthTerminal, setShowAuthTerminal] = useState(false)
 
-  const login = async (username: string, password: string): Promise<boolean> => {
+  const login = async (username: string, password: string, signal?: AbortSignal): Promise<boolean> => {
     try {
       const response = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.AUTH}`, {
         method: 'POST',
+        signal,
         headers: {
           'Content-Type': 'application/json',
         },
@@ -34,11 +35,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       if (response.ok) {
         const result = await response.json()
-        if (result.success) {
+        if (result.success && !signal?.aborted) {
           setIsAuthenticated(true)
           setUsername(username)
           setToken(result.token)
-          setShowAuthTerminal(false)
           
           // Store token in localStorage for persistence
           localStorage.setItem('admin_token', result.token)
@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
       return false
     } catch (error) {
-      console.error('Login error:', error)
+      if (!signal?.aborted) console.error('Login error:', error)
       return false
     }
   }

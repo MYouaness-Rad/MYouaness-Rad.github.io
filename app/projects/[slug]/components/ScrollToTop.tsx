@@ -49,12 +49,7 @@ export default function ScrollToTop({
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-6 right-6 p-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 hover:shadow-blue-500/50 print:hidden group"
-      style={{
-        background: "var(--projects-primary)",
-        border: "2px solid var(--projects-border)",
-        zIndex: 9999,
-      }}
+      className="editor-control absolute bottom-5 right-5 z-20 rounded p-2 print:hidden group"
       aria-label="Scroll to top"
     >
       <ArrowUp 

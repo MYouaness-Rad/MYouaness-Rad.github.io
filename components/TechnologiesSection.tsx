@@ -63,41 +63,17 @@ export default function TechnologiesSection({ resumeData }: TechnologiesSectionP
 
   return (
     <div className="max-w-6xl mx-auto">
-  <div className="text-center mb-16">
-    <h2 className="text-4xl font-bold mb-4 text-[var(--tech-text-white)]">
-      <span className="text-[var(--tech-text-accent-blue)] font-mono">const</span>{" "}
-      <span className="text-[var(--tech-text-accent-green)]">techStack</span>{" "}
-      <span className="text-[var(--tech-text-white)]">=</span>{" "}
-      <span className="text-[var(--tech-text-accent-orange)]">{"{"}</span>
-    </h2>
-    <p className="text-[var(--tech-text-muted)] max-w-2xl mx-auto font-mono">
-      // Comprehensive technology ecosystem mastery
-    </p>
-  </div>
-
-  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {techCategories.map((category, index) => {
+  <div className="workspace-card-grid">
+    {techCategories.map(category => {
       const Icon = category.icon
       return (
         <div
           key={category.name}
-          className={`
-            bg-[var(--tech-bg)] 
-            border border-[var(--tech-border)] 
-            rounded-lg p-6 
-            hover:border-[var(--tech-primary)] 
-            hover:shadow-[var(--tech-shadow)] 
-            transition-all duration-300 
-            opacity-100 translate-y-0
-          `}
-          style={{
-            transitionDelay: `${index * 150}ms`,
-            transitionDuration: "600ms",
-          }}
+          className="editor-panel p-4"
         >
           <div className="flex items-center gap-3 mb-6">
-            <div className={`p-3 bg-gradient-to-br ${category.color} rounded-lg`}>
-              <Icon className="w-6 h-6 text-[var(--tech-text-white)]" />
+            <div className="editor-file-icon p-2">
+              <Icon className="size-5" />
             </div>
             <div>
               <h3 className="text-lg font-semibold text-[var(--tech-text-white)]">{category.name}</h3>

@@ -10,6 +10,15 @@ import EducationTab from "./EducationTab"
 import CertificationsTab from "./CertificationsTab"
 import ProjectsTab from "./ProjectsTab"
 
+const adminSections = [
+  { id: "personal", label: "Personal", Icon: User },
+  { id: "experience", label: "Experience", Icon: Briefcase },
+  { id: "skills", label: "Skills", Icon: Code },
+  { id: "education", label: "Education", Icon: GraduationCap },
+  { id: "certifications", label: "Certifications", Icon: Award },
+  { id: "projects", label: "Projects", Icon: Terminal },
+]
+
 interface AdminTabsProps {
   activeTab: string
   setActiveTab: (tab: string) => void
@@ -41,102 +50,17 @@ export default function AdminTabs({
 
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-      {/* Mobile Tabs - Scrollable */}
-      <div className="lg:hidden">
-        <TabsList className="flex w-full bg-[#161b22] border border-[#30363d] rounded-xl p-1 shadow-xl overflow-x-auto scrollbar-hide">
-          <TabsTrigger 
-            value="personal" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px] text-xs"
-          >
-            <User className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline">Personal</span>
-          </TabsTrigger>
-          <TabsTrigger 
-            value="experience" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px] text-xs"
-          >
-            <Briefcase className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline">Experience</span>
-          </TabsTrigger>
-          <TabsTrigger 
-            value="skills" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px] text-xs"
-          >
-            <Code className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline">Skills</span>
-          </TabsTrigger>
-          <TabsTrigger 
-            value="education" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px] text-xs"
-          >
-            <GraduationCap className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline">Education</span>
-          </TabsTrigger>
-          <TabsTrigger
-            value="certifications"
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px] text-xs"
-          >
-            <Award className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline">Certs</span>
-          </TabsTrigger>
-          <TabsTrigger
-            value="projects"
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px] text-xs"
-          >
-            <Terminal className="w-3 h-3 mr-1" />
-            <span className="hidden sm:inline">Projects</span>
-          </TabsTrigger>
-        </TabsList>
-      </div>
-
-      {/* Desktop Tabs */}
-      <div className="hidden lg:block">
-        <TabsList className="flex w-full bg-[#161b22] border border-[#30363d] rounded-xl p-1 shadow-xl overflow-x-auto scrollbar-hide">
-          <TabsTrigger 
-            value="personal" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px]"
-          >
-            <User className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Personal</span>
-          </TabsTrigger>
-          <TabsTrigger 
-            value="experience" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px]"
-          >
-            <Briefcase className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Experience</span>
-          </TabsTrigger>
-          <TabsTrigger 
-            value="skills" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px]"
-          >
-            <Code className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Skills</span>
-          </TabsTrigger>
-          <TabsTrigger 
-            value="education" 
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px]"
-          >
-            <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Education</span>
-          </TabsTrigger>
-          <TabsTrigger
-            value="certifications"
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px]"
-          >
-            <Award className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Certs</span>
-          </TabsTrigger>
-          <TabsTrigger
-            value="projects"
-            className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-[#007acc] data-[state=active]:to-[#4ec9b0] data-[state=active]:text-white data-[state=active]:shadow-lg transition-all duration-200 hover:bg-[#21262d] rounded-lg flex-shrink-0 min-w-[80px]"
-          >
-            <Terminal className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            <span className="hidden sm:inline">Projects</span>
-          </TabsTrigger>
-        </TabsList>
-      </div>
-
+      <label className="admin-workspace-tab-select">
+        Section
+        <select value={activeTab} onChange={(event) => setActiveTab(event.target.value)}>
+          {adminSections.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+        </select>
+      </label>
+      <TabsList className="editor-panel admin-workspace-tabs" aria-label="Resume sections">
+        {adminSections.map(({ id, label, Icon }) => (
+          <TabsTrigger key={id} value={id}><Icon aria-hidden="true" />{label}</TabsTrigger>
+        ))}
+      </TabsList>
       {/* Tab Content */}
       <div className="mt-6">
         <TabsContent value="personal" className="space-y-6">

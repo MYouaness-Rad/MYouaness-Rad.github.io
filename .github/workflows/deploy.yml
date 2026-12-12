@@ -9,6 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_API_BASE_URL: https://resume-backend-service.vercel.app
+      NEXT_PUBLIC_COMMAND_API_URL: ${{ vars.NEXT_PUBLIC_COMMAND_API_URL }}
 
     steps:
       - name: Checkout repository

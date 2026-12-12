@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { useTheme } from "next-themes"
+import { useWorkspace } from "@/context/WorkspaceContext"
+import { themes } from "@/lib/commands/contract"
 import {
   Settings,
   Palette,
@@ -52,36 +54,12 @@ const KEYBOARD_SHORTCUTS = [
 /* ----------------------------- Subcomponents ----------------------------- */
 
 function ThemeSettings() {
-  const { theme, setTheme } = useTheme()
-  const [isChanging, setIsChanging] = useState(false)
+  const { theme } = useTheme()
+  const workspace = useWorkspace()
 
-  const handleThemeChange = (newTheme: string) => {
-    if (isChanging || theme === newTheme) return
-
-    console.log("[v0] Theme changing from", theme, "to", newTheme)
-    setIsChanging(true)
-
-    try {
-      const validThemes = ["dark", "light", "high-contrast", "monokai", "devtool"]
-      requestAnimationFrame(() => {
-        document.documentElement.className = document.documentElement.className
-          .split(" ")
-          .filter((cls) => !validThemes.includes(cls))
-          .concat(newTheme)
-          .join(" ")
-      })
-
-      setTheme(newTheme)
-      localStorage.setItem("theme", newTheme)
-
-      setTimeout(() => {
-        console.log("[v0] Theme change completed, resetting isChanging")
-        setIsChanging(false)
-      }, 50)
-    } catch (error) {
-      console.error("[v0] Theme change error:", error)
-      setIsChanging(false)
-    }
+  function handleThemeChange(value: string) {
+    const selected = themes.find(option => option === value)
+    if (selected) void workspace.execute({ name: "setTheme", args: { theme: selected } })
   }
 
   const themeOptions = [
@@ -102,12 +80,12 @@ function ThemeSettings() {
           <button
             key={option.value}
             onClick={() => handleThemeChange(option.value)}
-            disabled={isChanging}
+            aria-pressed={theme === option.value}
             className={`w-full text-left p-2 rounded border transition-colors ${
               theme === option.value
                 ? "bg-[var(--sidebar-bg-active)] border-[var(--sidebar-border-active)] text-[var(--sidebar-text-active)]"
                 : "bg-[var(--sidebar-bg-hover)] border-[var(--sidebar-border)] text-[var(--sidebar-text)] hover:bg-[var(--sidebar-bg)]"
-            } ${isChanging ? "opacity-50 cursor-not-allowed" : ""}`}
+            }`}
           >
             <div className="text-xs font-medium">{option.label}</div>
             <div className="text-xs opacity-70">{option.desc}</div>
@@ -131,8 +109,8 @@ function FontSizeSettings({ fontSize, onChange }: { fontSize: FontSize; onChange
             onClick={() => onChange(size)}
             className={`flex-1 p-1.5 text-xs rounded transition-colors capitalize ${
               fontSize === size
-                ? "bg-[var(--vscode-blue)] text-white"
-                : "bg-[var(--vscode-tab)] hover:bg-[var(--vscode-blue)] rounded transition-colors text-left group"
+                ? "workspace-selected"
+                : "bg-[var(--vscode-tab)] hover:bg-[var(--workspace-hover)] rounded transition-colors text-left group"
             }`}
           >
             {size}
@@ -156,7 +134,7 @@ function QuickActionsSettings({ onNavigate }: { onNavigate: (id: string) => void
             <button
               key={action.id}
               onClick={() => onNavigate(action.id)}
-              className="w-full flex items-center gap-2 p-2 bg-[var(--vscode-tab)] hover:bg-[var(--vscode-blue)] rounded transition-colors text-left group"
+              className="w-full flex items-center gap-2 p-2 bg-[var(--vscode-tab)] hover:bg-[var(--workspace-hover)] rounded transition-colors text-left group"
             >
               <ActionIcon size={12} className="text-[var(--vscode-text-muted)] group-hover:text-white" />
               <div className="flex-1">
@@ -188,7 +166,7 @@ function PopularSearches({ onNavigate }: { onNavigate: (id: string) => void }) {
             <button
               key={idx}
               onClick={() => onNavigate(search.target)}
-              className="w-full flex items-center gap-2 p-1.5 text-xs text-[var(--vscode-text)] hover:text-[var(--vscode-blue)] hover:bg-[var(--vscode-tab)] rounded transition-colors"
+              className="w-full flex items-center gap-2 p-1.5 text-xs text-[var(--vscode-text)] hover:text-[var(--workspace-accent-text)] hover:bg-[var(--vscode-tab)] rounded transition-colors"
             >
               <SearchIcon size={10} />
               <span>{search.label}</span>

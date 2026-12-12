@@ -358,7 +358,7 @@ export default function CareerGitHistory({ onNavigate }: CareerGitHistoryProps) 
 
   return (
     <div className="flex flex-col bg-[var(--vscode-bg)] h-full text-xs">
-      <div className="h-7 sm:h-8 bg-gradient-to-r from-[var(--vscode-blue)] to-[var(--vscode-blue-light)] flex items-center px-1.5 sm:px-2 text-white border-b border-[var(--vscode-blue)]/30">
+      <div className="h-7 sm:h-8 bg-[var(--sidebar-bg)] flex items-center px-1.5 sm:px-2 text-[var(--workspace-accent-text)] border-b border-[var(--sidebar-border)]">
         <GitBranch size={10} className="sm:w-3 sm:h-3 text-white mr-1.5 sm:mr-2 flex-shrink-0" />
         <div className="text-[10px] sm:text-xs font-semibold truncate">SOURCE CONTROL</div>
       </div>
@@ -637,7 +637,7 @@ export default function CareerGitHistory({ onNavigate }: CareerGitHistoryProps) 
             <div key={commit.hash} className="group">
               <div
                 className={`flex items-start sm:items-center gap-1.5 sm:gap-2 p-1.5 sm:p-2 rounded hover:bg-[var(--vscode-sidebar)] cursor-pointer transition-all ${
-                  selectedCommit === commit.hash ? "bg-[var(--vscode-blue)]/30 border border-[var(--vscode-blue)]/50 shadow-sm" : ""
+                  selectedCommit === commit.hash ? "workspace-selected border border-[var(--workspace-accent-text)]" : ""
                 }`}
                 onClick={() => {
                   setSelectedCommit(commit.hash)
@@ -723,7 +723,7 @@ export default function CareerGitHistory({ onNavigate }: CareerGitHistoryProps) 
                       e.stopPropagation()
                       handleCommitNavigation(commit)
                     }}
-                      className="flex-1 text-[10px] sm:text-xs px-2 sm:px-3 py-1.5 bg-[var(--vscode-blue)] text-white rounded hover:bg-[var(--vscode-blue-light)] transition-colors font-medium"
+                      className="flex-1 text-[10px] sm:text-xs px-2 sm:px-3 py-1.5 workspace-primary rounded transition-colors font-medium"
                   >
                       View Details →
                   </button>

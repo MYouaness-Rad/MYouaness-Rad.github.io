@@ -1,6 +1,7 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Playfair_Display, Source_Sans_3 } from "next/font/google"
 import "./globals.css"
+import "./workspace.css"
 import ThemeProvider from "@/components/theme-provider"
 import StructuredData from "@/components/structuredData"
 import ClientLayout from "@/components/ClientLayout"
@@ -72,7 +73,6 @@ export const metadata: Metadata = {
     "Backend Development"],
   authors: [{ name: "Mina Youaness", url: "https://MYouaness-Rad.github.io/" }],
   creator: "Mina Youaness",
-  viewport: "width=device-width, initial-scale=1",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32" },
@@ -86,6 +86,8 @@ export const metadata: Metadata = {
 // --------------------
 // Root Layout
 // --------------------
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${playfair.variable} ${sourceSans.variable}`} suppressHydrationWarning>

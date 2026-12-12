@@ -85,27 +85,27 @@ export default function ProjectsTab({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[#30363d] shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[#30363d]">
-        <CardTitle className="text-[#d4d4d4] flex items-center gap-3 text-xl">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#007acc] to-[#4ec9b0] rounded-lg flex items-center justify-center">
+    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[var(--vscode-border)] shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[var(--vscode-border)]">
+        <CardTitle className="text-[var(--vscode-text)] flex items-center gap-3 text-xl">
+          <div className="w-8 h-8 bg-[var(--workspace-selection)] rounded-lg flex items-center justify-center">
             <Terminal className="w-4 h-4 text-white" />
           </div>
           Projects
         </CardTitle>
-        <CardDescription className="text-[#8b949e] text-base">
+        <CardDescription className="text-[var(--vscode-text-muted)] text-base">
           Showcase your personal and professional projects
         </CardDescription>
       </CardHeader>
       <CardContent className="p-8">
         <div className="space-y-6">
           {resumeData.projects.map((project, index) => (
-            <div key={project.id} className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 hover:border-[#007acc] transition-all duration-200">
+            <div key={project.id} className="bg-[var(--vscode-bg)] border border-[var(--vscode-border)] rounded-xl p-6 hover:border-[var(--workspace-accent-text)] transition-all duration-200">
               {editingProject === index ? (
                 // Edit Mode
                 <div className="space-y-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-[#007acc] flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-[var(--workspace-accent-text)] flex items-center gap-2">
                       <Edit className="w-4 h-4" />
                       Editing Project
                     </h3>
@@ -114,7 +114,7 @@ export default function ProjectsTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingProject(null)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <X className="w-4 h-4 mr-1" />
                         Cancel
@@ -132,11 +132,11 @@ export default function ProjectsTab({
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Project Name</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Project Name</label>
                       <Input
                         value={project.name}
                         onChange={createArrayHandler(index, 'name')}
-                        className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] ${
+                        className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] ${
                           validationErrors[`projects.${index}.name`] 
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' 
                             : validationWarnings[`projects.${index}.name`]
@@ -153,20 +153,20 @@ export default function ProjectsTab({
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Status</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Status</label>
                       <Input
                         value={project.status || ""}
                         onChange={createArrayHandler(index, 'status')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., Completed, In Progress, On Hold"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Year</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Year</label>
                       <Input
                         value={project.year || ""}
                         onChange={createArrayHandler(index, 'year')}
-                        className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] ${
+                        className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] ${
                           validationErrors[`projects.${index}.year`] 
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' 
                             : validationWarnings[`projects.${index}.year`]
@@ -183,11 +183,11 @@ export default function ProjectsTab({
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">GitHub URL</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">GitHub URL</label>
                       <Input
                         value={project.githubUrl || ""}
                         onChange={createArrayHandler(index, 'githubUrl')}
-                        className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] ${
+                        className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] ${
                           validationErrors[`projects.${index}.githubUrl`] 
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' 
                             : validationWarnings[`projects.${index}.githubUrl`]
@@ -204,11 +204,11 @@ export default function ProjectsTab({
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Live URL</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Live URL</label>
                       <Input
                         value={project.liveUrl || ""}
                         onChange={createArrayHandler(index, 'liveUrl')}
-                        className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] ${
+                        className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] ${
                           validationErrors[`projects.${index}.liveUrl`] 
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' 
                             : validationWarnings[`projects.${index}.liveUrl`]
@@ -225,11 +225,11 @@ export default function ProjectsTab({
                       )}
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Image URL</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Image URL</label>
                       <Input
                         value={project.imageUrl || ""}
                         onChange={createArrayHandler(index, 'imageUrl')}
-                        className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] ${
+                        className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] ${
                           validationErrors[`projects.${index}.imageUrl`] 
                             ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' 
                             : validationWarnings[`projects.${index}.imageUrl`]
@@ -248,11 +248,11 @@ export default function ProjectsTab({
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Description</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Description</label>
                     <Textarea
                       value={project.description}
                       onChange={createArrayHandler(index, 'description')}
-                      className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] min-h-[120px] ${
+                      className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] min-h-[120px] ${
                         validationErrors[`projects.${index}.description`] 
                           ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' 
                           : validationWarnings[`projects.${index}.description`]
@@ -270,10 +270,10 @@ export default function ProjectsTab({
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Technologies Used</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Technologies Used</label>
                     <div className="flex flex-wrap gap-2 mb-2">
                       {project.technologies.map((tech, techIndex) => (
-                        <Badge key={techIndex} className="bg-[#21262d] text-[#007acc] border-[#30363d] flex items-center gap-1">
+                        <Badge key={techIndex} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] flex items-center gap-1">
                           {tech}
                           <button
                             onClick={() => removeTechnology(index, techIndex)}
@@ -287,7 +287,7 @@ export default function ProjectsTab({
                     <div className="flex gap-2">
                       <Input
                         placeholder="Add technology (press Enter)"
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] flex-1"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] flex-1"
                         onKeyPress={(e) => {
                           if (e.key === 'Enter') {
                             addTechnology(index, e.currentTarget.value)
@@ -304,7 +304,7 @@ export default function ProjectsTab({
                             input.value = ''
                           }
                         }}
-                        className="bg-[#007acc] hover:bg-[#4ec9b0] text-white"
+                        className="workspace-primary"
                       >
                         <Plus className="w-4 h-4" />
                       </Button>
@@ -316,19 +316,19 @@ export default function ProjectsTab({
                 <>
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-[#d4d4d4] mb-1">{project.name}</h3>
-                      <div className="flex items-center gap-4 text-sm text-[#8b949e] mb-2">
+                      <h3 className="text-lg font-semibold text-[var(--vscode-text)] mb-1">{project.name}</h3>
+                      <div className="flex items-center gap-4 text-sm text-[var(--vscode-text-muted)] mb-2">
                         {project.status && <span>Status: {project.status}</span>}
                         {project.year && <span>Year: {project.year}</span>}
                       </div>
-                      <p className="text-[#8b949e] mb-4">{project.description}</p>
+                      <p className="text-[var(--vscode-text-muted)] mb-4">{project.description}</p>
                     </div>
                     <div className="flex gap-2">
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingProject(index)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
@@ -347,7 +347,7 @@ export default function ProjectsTab({
                   {project.technologies && project.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.technologies.map((tech, techIndex) => (
-                        <Badge key={techIndex} className="bg-[#21262d] text-[#007acc] border-[#30363d] hover:bg-[#007acc] hover:text-[#0d1117] transition-colors">
+                        <Badge key={techIndex} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] hover:bg-[var(--workspace-accent)] hover:text-[#0d1117] transition-colors">
                           {tech}
                         </Badge>
                       ))}
@@ -360,7 +360,7 @@ export default function ProjectsTab({
                         href={project.githubUrl} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-[#007acc] hover:text-[#4ec9b0] text-sm"
+                        className="flex items-center gap-1 text-[var(--workspace-accent-text)] hover:text-[#4ec9b0] text-sm"
                       >
                         <Github className="w-4 h-4" />
                         GitHub
@@ -371,7 +371,7 @@ export default function ProjectsTab({
                         href={project.liveUrl} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1 text-[#007acc] hover:text-[#4ec9b0] text-sm"
+                        className="flex items-center gap-1 text-[var(--workspace-accent-text)] hover:text-[#4ec9b0] text-sm"
                       >
                         <ExternalLink className="w-4 h-4" />
                         Live Demo
@@ -385,7 +385,7 @@ export default function ProjectsTab({
           
           <Button
             onClick={addProject}
-            className="w-full bg-gradient-to-r from-[#007acc] to-[#4ec9b0] hover:from-[#4ec9b0] hover:to-[#007acc] text-white h-12"
+            className="w-full workspace-primary h-12"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Project

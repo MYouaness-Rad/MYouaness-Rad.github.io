@@ -32,15 +32,15 @@ export default function PersonalInfoTab({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[#30363d] shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[#30363d]">
-        <CardTitle className="text-[#d4d4d4] flex items-center gap-3 text-xl">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#007acc] to-[#4ec9b0] rounded-lg flex items-center justify-center">
+    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[var(--vscode-border)] shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[var(--vscode-border)]">
+        <CardTitle className="text-[var(--vscode-text)] flex items-center gap-3 text-xl">
+          <div className="w-8 h-8 bg-[var(--workspace-selection)] rounded-lg flex items-center justify-center">
             <User className="w-4 h-4 text-white" />
           </div>
           Personal Information
         </CardTitle>
-        <CardDescription className="text-[#8b949e] text-base">
+        <CardDescription className="text-[var(--vscode-text-muted)] text-base">
           Manage your personal details and contact information
         </CardDescription>
       </CardHeader>
@@ -48,13 +48,13 @@ export default function PersonalInfoTab({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 Full Name *
               </label>
               <Input
                 value={resumeData.personalInfo.name}
                 onChange={createInputHandler('name')}
-                className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 ${
+                className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 ${
                   validationErrors['personalInfo.name'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
                   validationWarnings['personalInfo.name'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
                 }`}
@@ -69,14 +69,14 @@ export default function PersonalInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 Email Address *
               </label>
               <Input
                 type="email"
                 value={resumeData.personalInfo.email}
                 onChange={createInputHandler('email')}
-                className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 ${
+                className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 ${
                   validationErrors['personalInfo.email'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
                   validationWarnings['personalInfo.email'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
                 }`}
@@ -91,13 +91,13 @@ export default function PersonalInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 Phone Number
               </label>
               <Input
                 value={resumeData.personalInfo.phone}
                 onChange={createInputHandler('phone')}
-                className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 ${
+                className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 ${
                   validationErrors['personalInfo.phone'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
                   validationWarnings['personalInfo.phone'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
                 }`}
@@ -112,13 +112,13 @@ export default function PersonalInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 Location
               </label>
               <Input
                 value={resumeData.personalInfo.location}
                 onChange={createInputHandler('location')}
-                className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                 placeholder="City, State/Country"
               />
             </div>
@@ -126,13 +126,13 @@ export default function PersonalInfoTab({
 
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 LinkedIn Profile
               </label>
               <Input
                 value={resumeData.personalInfo.linkedin}
                 onChange={createInputHandler('linkedin')}
-                className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 ${
+                className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 ${
                   validationErrors['personalInfo.linkedin'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
                   validationWarnings['personalInfo.linkedin'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
                 }`}
@@ -147,13 +147,13 @@ export default function PersonalInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 GitHub Profile
               </label>
               <Input
                 value={resumeData.personalInfo.github}
                 onChange={createInputHandler('github')}
-                className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 ${
+                className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 ${
                   validationErrors['personalInfo.github'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
                   validationWarnings['personalInfo.github'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
                 }`}
@@ -168,13 +168,13 @@ export default function PersonalInfoTab({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+              <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
                 Website
               </label>
               <Input
                 value={resumeData.personalInfo.website}
                 onChange={createInputHandler('website')}
-                className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 ${
+                className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 ${
                   validationErrors['personalInfo.website'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
                   validationWarnings['personalInfo.website'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
                 }`}
@@ -191,13 +191,13 @@ export default function PersonalInfoTab({
         </div>
 
         <div className="mt-6">
-          <label className="block text-sm font-medium text-[#d4d4d4] mb-2">
+          <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">
             Professional Summary *
           </label>
           <Textarea
             value={resumeData.personalInfo.summary}
             onChange={createInputHandler('summary')}
-            className={`bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] min-h-[120px] ${
+            className={`bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] min-h-[120px] ${
               validationErrors['personalInfo.summary'] ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : 
               validationWarnings['personalInfo.summary'] ? 'border-yellow-500 focus:border-yellow-500 focus:ring-yellow-500/20' : ''
             }`}

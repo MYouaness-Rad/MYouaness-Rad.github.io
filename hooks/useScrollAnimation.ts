@@ -9,7 +9,7 @@ interface UseScrollAnimationOptions {
   delay?: number
 }
 
-export function useScrollAnimation(options: UseScrollAnimationOptions = {}) {
+export function useScrollAnimation<Element extends HTMLElement = HTMLElement>(options: UseScrollAnimationOptions = {}) {
   const {
     threshold = 0.1,
     rootMargin = '0px 0px -50px 0px',
@@ -19,7 +19,7 @@ export function useScrollAnimation(options: UseScrollAnimationOptions = {}) {
 
   const [isVisible, setIsVisible] = useState(false)
   const [hasAnimated, setHasAnimated] = useState(false)
-  const elementRef = useRef<HTMLElement>(null)
+  const elementRef = useRef<Element>(null)
   const timeoutRef = useRef<NodeJS.Timeout | null>(null)
   const hasTriggeredRef = useRef(false)
 

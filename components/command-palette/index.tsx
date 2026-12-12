@@ -1,17 +1,20 @@
 "use client"
 
-import { useState, useEffect, useRef, useMemo, useCallback } from "react"
-import { createPortal } from "react-dom"
+import { useState, useEffect, useRef, useMemo } from "react"
+import WorkspaceDialog from "../WorkspaceDialog"
+import { useWorkspace } from "@/context/WorkspaceContext"
 import { Search, Code, Hash, Briefcase, Award } from "lucide-react"
 import { staticResumeData } from "@/lib/resume-data"
 import { useResumeData } from "@/hooks/useResumeData"
 import { COMMANDS, NAVIGATION_COMMANDS } from "./data"
-import { fuzzySearch } from "./fuzzy"
+import { fuzzyMatch, fuzzySearch } from "./fuzzy"
 import { ResultList } from "./ResultList"
+import { groupResultsByCategory } from "./grouping"
 import type { CommandPaletteProps, SearchResult, IndexedData } from "./types"
 
 // Command palette content - isolated from portal wrapper
-function CommandPaletteContent({ onNavigate, onClose }: CommandPaletteProps) {
+export default function CommandPalette({ onNavigate, onClose }: CommandPaletteProps) {
+  const workspace = useWorkspace()
   const { resumeData: apiResumeData } = useResumeData()
   const data: any = apiResumeData || staticResumeData
 
@@ -30,11 +33,7 @@ function CommandPaletteContent({ onNavigate, onClose }: CommandPaletteProps) {
   const [query, setQuery] = useState("")
   const [debouncedQuery, setDebouncedQuery] = useState("")
   const [selectedIndex, setSelectedIndex] = useState(0)
-  const [history, setHistory] = useState<string[]>([])
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  const isMac = typeof navigator !== "undefined" && navigator.platform.toUpperCase().indexOf("MAC") >= 0
-  const shortcutKey = isMac ? "⌘⇧P" : "Ctrl+Shift+P"
+  const resultsRef = useRef<HTMLDivElement>(null)
 
   // Debounce query input (120ms delay)
   useEffect(() => {
@@ -48,11 +47,6 @@ function CommandPaletteContent({ onNavigate, onClose }: CommandPaletteProps) {
   useEffect(() => {
     setSelectedIndex(0)
   }, [debouncedQuery])
-
-  // Focus input on mount
-  useEffect(() => {
-    inputRef.current?.focus()
-  }, [])
 
   // Optimized search function - works with pre-indexed data + fuzzy matching
   const results = useMemo(() => {
@@ -257,122 +251,60 @@ function CommandPaletteContent({ onNavigate, onClose }: CommandPaletteProps) {
     })
 
     // Sort by score (highest first) and limit
-    return results.sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 20)
+    return results.sort((a, b) =>
+      (b.score || 0) - (a.score || 0) || fuzzyMatch(ql, b.title) - fuzzyMatch(ql, a.title),
+    ).slice(0, 20)
   }, [debouncedQuery, indexedData])
 
-  // Memoize handleSelect to prevent re-creating on every render
-  const handleSelect = useCallback((result: SearchResult) => {
-    setHistory((prev) => [query, ...prev.slice(0, 4)])
-    if (result.type === 'project' && result.link) {
-      if (typeof window !== 'undefined') {
+  const groups = useMemo(() => groupResultsByCategory(results), [results])
+  const orderedResults = useMemo(() => groups.flatMap((group) => group.results), [groups])
+
+  useEffect(() => {
+    resultsRef.current?.querySelector("[data-selected=true]")?.scrollIntoView({ block: "nearest" })
+  }, [selectedIndex, orderedResults])
+
+  function handleSelect(result: SearchResult) {
+    if (result.type === "project") {
+      workspace.openProject(result.id.slice("project-".length))
+    } else if (result.type === "command") {
+      if (result.id === "cmd-settings") {
+        window.dispatchEvent(new CustomEvent("open-explorer", { detail: { tab: "settings" } }))
+      } else if (result.link?.startsWith("/")) {
+        workspace.navigate(result.link)
+      } else if (result.link) {
         window.location.href = result.link
       }
-      onClose()
-      return
+    } else {
+      onNavigate(result.id)
     }
-    if (result.type === 'command') {
-      if (result.id === 'cmd-settings') {
-        if (typeof window !== 'undefined') {
-          const ev = new CustomEvent('open-explorer', { detail: { tab: 'settings' } })
-          window.dispatchEvent(ev)
-        }
-        onClose()
-        return
-      }
-      if (result.link && typeof window !== 'undefined') {
-        window.location.href = result.link
-      }
-      onClose()
-      return
-    }
-    onNavigate(result.id)
     onClose()
-  }, [query, onNavigate, onClose])
+  }
 
-  // Memoize handleKeyDown to prevent re-creation on every render
-  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
-    switch (e.key) {
-      case "ArrowDown":
-        e.preventDefault()
-        setSelectedIndex((prev) => (prev + 1) % results.length)
-        break
-      case "ArrowUp":
-        e.preventDefault()
-        setSelectedIndex((prev) => (prev - 1 + results.length) % results.length)
-        break
-      case "Enter":
-        e.preventDefault()
-        if (results[selectedIndex]) {
-          handleSelect(results[selectedIndex])
-        }
-        break
-      case "Escape":
-        e.preventDefault()
-        onClose()
-        break
+  function handleKeyDown(event: React.KeyboardEvent) {
+    if (event.nativeEvent.isComposing || !orderedResults.length) return
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault()
+      const step = event.key === "ArrowDown" ? 1 : -1
+      setSelectedIndex((index) => (index + step + orderedResults.length) % orderedResults.length)
     }
-  }, [results, selectedIndex, handleSelect, onClose])
-
-  // Memoize input change handler
-  const handleInputChange = useCallback((value: string) => {
-    setQuery(value)
-    setSelectedIndex(0)
-  }, [])
+    if (event.key === "Enter" && orderedResults[selectedIndex]) {
+      event.preventDefault()
+      handleSelect(orderedResults[selectedIndex])
+    }
+  }
 
   return (
-    <div className="fixed inset-0 bg-black/30 backdrop-blur-md z-50 flex items-start justify-center pt-20">
-      <div className="bg-[var(--sidebar-bg)]/90 backdrop-blur-xl border border-[var(--sidebar-border)]/50 rounded-lg shadow-2xl w-full max-w-2xl mx-4 glass">
-        {/* Header */}
-        <div className="flex items-center gap-3 p-4 border-b border-[var(--sidebar-border)]">
-          <Search size={16} className="text-[var(--sidebar-text-muted)]" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => handleInputChange(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Search resume content or type > for commands..."
-            className="flex-1 bg-transparent text-[var(--sidebar-text)] placeholder-[var(--sidebar-text-muted)] outline-none text-sm"
-          />
-          <div className="text-xs text-[var(--sidebar-text-muted)]">
-            <kbd className="px-1.5 py-0.5 bg-[var(--sidebar-hover)] rounded text-xs">Esc</kbd>
-          </div>
-        </div>
-
-        {/* Results - isolated re-renders */}
-        <ResultList results={results} selectedIndex={selectedIndex} onSelect={handleSelect} />
-
-        {/* Footer */}
-        <div className="flex items-center justify-between p-3 border-t border-[var(--sidebar-border)] text-xs text-[var(--sidebar-text-muted)]">
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-[var(--sidebar-hover)] rounded">↑↓</kbd>
-              <span>Navigate</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-[var(--sidebar-hover)] rounded">Enter</kbd>
-              <span>Select</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 bg-[var(--sidebar-hover)] rounded text-xs">{shortcutKey}</kbd>
-              <span>Open</span>
-            </div>
-          </div>
-          <div>{results.length} results</div>
-        </div>
+    <WorkspaceDialog id="workspace-search" title="Quick Open" className="workspace-search-dialog" onClose={onClose}>
+      <label className="workspace-search-field">
+        <Search size={18} aria-hidden="true" />
+        <input data-dialog-focus type="search" autoComplete="off" value={query} aria-label="Search portfolio"
+          onChange={(event) => { setQuery(event.target.value); setSelectedIndex(0) }}
+          onKeyDown={handleKeyDown} placeholder="Search projects, skills, and more" />
+      </label>
+      <div className="workspace-search-results" ref={resultsRef}>
+        <ResultList groups={groups} selectedIndex={selectedIndex} onSelect={handleSelect} />
       </div>
-    </div>
+      <div className="workspace-search-footer" role="status">{results.length} {results.length === 1 ? "result" : "results"}</div>
+    </WorkspaceDialog>
   )
 }
-
-// Portal wrapper - never re-renders
-export default function CommandPalette({ onNavigate, onClose }: CommandPaletteProps) {
-  if (typeof document !== 'undefined') {
-    return createPortal(
-      <CommandPaletteContent onNavigate={onNavigate} onClose={onClose} />,
-      document.body
-    )
-  }
-  return <CommandPaletteContent onNavigate={onNavigate} onClose={onClose} />
-}
-

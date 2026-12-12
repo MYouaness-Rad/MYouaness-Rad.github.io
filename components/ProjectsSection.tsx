@@ -1,209 +1,96 @@
 "use client"
-import { memo, useMemo } from "react"
+
+import { useMemo } from "react"
 import Link from "next/link"
-import { Building2, Users, GraduationCap, Stethoscope, Calendar, MessageCircle, BookOpen, ExternalLink, Sparkles } from "lucide-react"
+import { ArrowRight, BookOpen, Building2, Calendar, FileCode2, GraduationCap, MessageCircle, Stethoscope, Users } from "lucide-react"
+import { useWorkspace } from "@/context/WorkspaceContext"
+import { hasTechnology } from "@/lib/commands/catalog"
+import type { Project } from "@/types/resume"
 
-// Icon mapping for converting string names to icon components
-const iconMap: Record<string, React.ComponentType<any>> = {
-  Building2,
-  Users,
-  GraduationCap,
-  Stethoscope,
-  Calendar,
-  MessageCircle,
-  BookOpen,
-}
+const projectIcons = { Building2, Users, GraduationCap, Stethoscope, Calendar, MessageCircle, BookOpen }
 
-interface ProjectCardProps {
-  project: any
-  index: number
+function ProjectCard({ project, companyName, highlighted }: {
+  project: Project
   companyName?: string
-}
+  highlighted: boolean
+}) {
+  const workspace = useWorkspace()
+  const Icon = projectIcons[project.icon as keyof typeof projectIcons] ?? FileCode2
+  const { slug } = project
 
-const ProjectCard = memo(({ project, index, companyName }: ProjectCardProps) => {
-  // Get the icon component from the icon map (if icon is a string) or use it directly (if already a component)
-  const Icon = typeof project.icon === 'string' 
-    ? (iconMap[project.icon] || Building2)
-    : (project.icon || Building2)
-  
-  // Use project slug field
-  const slug = project.slug || ''
-  
   return (
-    <div
-      className="
-        bg-[var(--projects-bg)] 
-        border border-[var(--projects-border)] 
-        rounded-lg p-6 
-        hover:border-[var(--projects-primary)] 
-        hover:shadow-[var(--projects-shadow)] 
-        transition-all duration-700 transform
-        hover:scale-105
-        translate-y-0 opacity-100 scale-100
-      "
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      <div className="flex items-start gap-3 mb-4 transition-all duration-500 translate-x-0 opacity-100">
-        <div
-          className={`p-2 bg-gradient-to-br ${project.color} rounded-lg transition-transform duration-300 hover:rotate-12 hover:scale-110`}
-        >
-          <Icon className="w-5 h-5" style={{ color: "var(--projects-text-white)" }} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-sm mb-1.5 truncate" style={{ color: "var(--projects-text-white)" }}>
-            {project.name}
-          </h3>
-          <div className="flex items-center gap-2 flex-wrap text-xs">
-            <span className="px-1.5 py-0.5 rounded" style={{ 
-              color: "var(--projects-text-accent-green)",
-              backgroundColor: "var(--projects-card-bg)"
-            }}>
-              {project.status}
-            </span>
-            <span style={{ color: "var(--projects-text-muted)" }}>
-              {project.year}
-            </span>
-            {companyName ? (
-              <>
-                <span style={{ color: "var(--projects-text-muted)" }}>•</span>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-medium" style={{
-                  backgroundColor: "rgba(59, 130, 246, 0.1)",
-                  color: "#60a5fa",
-                  border: "1px solid rgba(59, 130, 246, 0.2)"
-                }}>
-                  <Building2 className="w-3 h-3" />
-                  {companyName}
-                </span>
-              </>
-            ) : (
-              <>
-                <span style={{ color: "var(--projects-text-muted)" }}>•</span>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-medium" style={{
-                  backgroundColor: "rgba(139, 92, 246, 0.1)",
-                  color: "#a78bfa",
-                  border: "1px solid rgba(139, 92, 246, 0.2)"
-                }}>
-                  <Sparkles className="w-3 h-3" />
-                  Side Project
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
+    <article className="editor-panel project-file" data-featured={project.featured || undefined}
+      data-workspace-highlight={highlighted || undefined}>
+      <header className="project-file-bar">
+        <Icon aria-hidden="true" size={15} className="project-file-icon" />
+        <span className="min-w-0 truncate">{slug ? `${slug}.md` : project.name}</span>
+        {project.status && <span className="project-file-status">{project.status}</span>}
+      </header>
 
-      <div
-        className="rounded p-3 mb-4 transition-all duration-500 bg-[var(--projects-card-bg)] translate-y-0 opacity-100"
-      >
-        <p className="text-xs leading-relaxed" style={{ color: "var(--projects-text-muted)" }}>
-          {project.description}
+      <div className="project-file-body">
+        <h3>{project.name}</h3>
+        <p className="project-file-meta">
+          <span>{companyName || "Independent project"}</span>
+          {project.year && <time>{project.year}</time>}
         </p>
+        <p className="project-file-description">{project.description}</p>
+        {!!project.technologies?.length && (
+          <ul className="project-tags" aria-label="Technologies">
+            {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
+          </ul>
+        )}
       </div>
 
-      <div
-        className="space-y-2 transition-all duration-500 translate-y-0 opacity-100"
-      >
-        <h4 className="text-xs font-medium" style={{ color: "var(--projects-text-accent-blue)" }}>
-          Technologies:
-        </h4>
-        <div className="flex flex-wrap gap-1">
-          {project.technologies.map((tech: string, techIndex: number) => (
-            <span
-              key={tech}
-              className="text-xs px-2 py-1 rounded border transition-all duration-500 translate-x-0 opacity-100 scale-100"
-              style={{ transitionDelay: `${techIndex * 50}ms` }}
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Read More Button */}
       {slug && (
-        <div className="mt-4 pt-4 border-t border-[var(--projects-border)]">
-          <Link
-            href={`/projects/${slug}`}
-            className="flex items-center gap-2 text-xs font-medium px-4 py-2 rounded-lg transition-all duration-300 hover:scale-105"
-            style={{
-              color: "var(--projects-primary)",
-              backgroundColor: "var(--projects-card-bg)",
-              border: "1px solid var(--projects-primary)",
-            }}
-          >
-            <span>Read Full Case Study</span>
-            <ExternalLink className="w-3 h-3" />
+        <footer className="project-file-footer">
+          <Link href={`/projects/${slug}/`} className="project-file-link"
+            aria-label={`Open case study for ${project.name}`}
+            onNavigate={event => {
+              event.preventDefault()
+              workspace.openProject(slug)
+            }}>
+            Open case study <ArrowRight size={15} aria-hidden="true" />
           </Link>
-        </div>
+        </footer>
       )}
-    </div>
+    </article>
   )
-})
-
-ProjectCard.displayName = 'ProjectCard'
-
-interface ResumeData {
-  projects: any[]
-  experience?: Array<{
-    company: string
-    projects?: string[]
-  }>
 }
 
-interface ProjectsSectionProps {
-  resumeData: ResumeData
+type ProjectResume = {
+  projects: Project[]
+  experience?: { company: string; projects?: string[] }[]
 }
 
-const ProjectsSection = memo(({ resumeData }: ProjectsSectionProps) => {
-  // Use projects from resumeData, fallback to empty array if not available
-  const memoizedProjects = useMemo(() => {
-    return resumeData?.projects || []
-  }, [resumeData?.projects])
-
-  // Helper function to find company name for a project
-  const getProjectCompany = (projectSlug: string) => {
-    if (!resumeData?.experience) return undefined
-    const experience = resumeData.experience.find(exp => 
-      exp.projects?.includes(projectSlug)
-    )
-    return experience?.company
-  }
+export default function ProjectsSection({ resumeData }: { resumeData: ProjectResume }) {
+  const workspace = useWorkspace()
+  const selected = workspace.filters.projects
+  const { projects, experience } = resumeData
+  const tags = useMemo(() => [...new Set(projects.flatMap(project => project.technologies ?? []))].sort(), [projects])
+  const visible = selected ? projects.filter(project => hasTechnology(project.technologies ?? [], selected)) : projects
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="text-center mb-16 transition-all duration-1000 translate-y-0 opacity-100">
-        <h2 className="text-4xl font-bold mb-4" style={{ color: "var(--projects-text-white)" }}>
-          <span className="font-mono" style={{ color: "var(--projects-text-accent-blue)" }}>
-            const
-          </span>{" "}
-          <span className="font-mono" style={{ color: "var(--projects-text-accent-green)" }}>
-            recentProjects
-          </span>{" "}
-          <span style={{ color: "var(--projects-text-white)" }}>=</span>{" "}
-          <span style={{ color: "var(--projects-text-accent-orange)" }}>{"["}</span>
-        </h2>
-        <p className="max-w-2xl mx-auto font-mono" style={{ color: "var(--projects-text-muted)" }}>
-          // Showcasing innovative solutions built with modern technologies
-        </p>
+    <div className="project-theme">
+      <div className="editor-toolbar">
+        <label className="flex flex-wrap items-center gap-2 text-sm">
+          Project technology
+          <select value={selected ?? ""} className="rounded border border-[var(--projects-border)] bg-[var(--projects-card-bg)] px-2 py-1"
+            onChange={event => workspace.filter("projects", event.target.value || null)}>
+            <option value="">All technologies</option>
+            {selected && !tags.includes(selected) && <option>{selected}</option>}
+            {tags.map(tag => <option key={tag}>{tag}</option>)}
+          </select>
+        </label>
+        <Link href="/case-study/" className="editor-link">How this portfolio works</Link>
       </div>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {memoizedProjects.map((project, projectIndex) => {
-          const projectSlug = project.slug || ''
-          const companyName = getProjectCompany(projectSlug)
-          
-          return (
-            <ProjectCard
-              key={project.name}
-              project={project}
-              index={projectIndex}
-              companyName={companyName}
-            />
-          )
-        })}
+      {!visible.length && <p className="editor-panel p-4 text-sm" role="status">No projects match this technology.</p>}
+      <div className="workspace-card-grid">
+        {visible.map(project => (
+          <ProjectCard key={project.slug || project.name} project={project}
+            companyName={experience?.find(role => project.slug && role.projects?.includes(project.slug))?.company}
+            highlighted={workspace.highlight === project.slug} />
+        ))}
       </div>
     </div>
   )
-})
-
-ProjectsSection.displayName = 'ProjectsSection'
-export default ProjectsSection
+}

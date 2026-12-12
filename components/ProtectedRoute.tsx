@@ -22,10 +22,11 @@ export default function ProtectedRoute({ children, fallback }: ProtectedRoutePro
 
   // Show loading state while checking authentication
   if (!isAuthenticated) {
-    return fallback || (
-      <div className="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex items-center justify-center">
+    if (fallback) return <>{fallback}</>
+    return (
+      <div className="min-h-screen bg-[var(--vscode-bg)] text-[var(--vscode-text)] flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#007acc] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[var(--workspace-accent-text)] mx-auto mb-4"></div>
           <p>Checking authentication...</p>
           <p className="text-sm text-gray-400 mt-2">Redirecting to sign in...</p>
         </div>

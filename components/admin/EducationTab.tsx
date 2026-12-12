@@ -59,27 +59,27 @@ export default function EducationTab({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[#30363d] shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[#30363d]">
-        <CardTitle className="text-[#d4d4d4] flex items-center gap-3 text-xl">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#007acc] to-[#4ec9b0] rounded-lg flex items-center justify-center">
+    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[var(--vscode-border)] shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[var(--vscode-border)]">
+        <CardTitle className="text-[var(--vscode-text)] flex items-center gap-3 text-xl">
+          <div className="w-8 h-8 bg-[var(--workspace-selection)] rounded-lg flex items-center justify-center">
             <GraduationCap className="w-4 h-4 text-white" />
           </div>
           Education
         </CardTitle>
-        <CardDescription className="text-[#8b949e] text-base">
+        <CardDescription className="text-[var(--vscode-text-muted)] text-base">
           Manage your educational background and qualifications
         </CardDescription>
       </CardHeader>
       <CardContent className="p-8">
         <div className="space-y-6">
           {resumeData.education.map((edu, index) => (
-            <div key={index} className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 hover:border-[#007acc] transition-all duration-200">
+            <div key={index} className="bg-[var(--vscode-bg)] border border-[var(--vscode-border)] rounded-xl p-6 hover:border-[var(--workspace-accent-text)] transition-all duration-200">
               {editingEducation === index ? (
                 // Edit Mode
                 <div className="space-y-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-[#007acc] flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-[var(--workspace-accent-text)] flex items-center gap-2">
                       <Edit className="w-4 h-4" />
                       Editing Education
                     </h3>
@@ -88,7 +88,7 @@ export default function EducationTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingEducation(null)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <X className="w-4 h-4 mr-1" />
                         Cancel
@@ -106,38 +106,38 @@ export default function EducationTab({
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Degree</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Degree</label>
                       <Input
                         value={edu.degree}
                         onChange={createArrayHandler(index, 'degree')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., Bachelor of Science in Computer Science"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Institution</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Institution</label>
                       <Input
                         value={edu.institution}
                         onChange={createArrayHandler(index, 'institution')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., University of Technology"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Year</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Year</label>
                       <Input
                         value={edu.year}
                         onChange={createArrayHandler(index, 'year')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., 2020-2024"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">GPA (Optional)</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">GPA (Optional)</label>
                       <Input
                         value={edu.gpa}
                         onChange={createArrayHandler(index, 'gpa')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., 3.8/4.0"
                       />
                     </div>
@@ -148,9 +148,9 @@ export default function EducationTab({
                 <>
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-[#d4d4d4] mb-1">{edu.degree}</h3>
-                      <p className="text-[#007acc] font-medium mb-2">{edu.institution}</p>
-                      <div className="flex items-center gap-4 text-sm text-[#8b949e]">
+                      <h3 className="text-lg font-semibold text-[var(--vscode-text)] mb-1">{edu.degree}</h3>
+                      <p className="text-[var(--workspace-accent-text)] font-medium mb-2">{edu.institution}</p>
+                      <div className="flex items-center gap-4 text-sm text-[var(--vscode-text-muted)]">
                         <span>{edu.year}</span>
                         {edu.gpa && <span>GPA: {edu.gpa}</span>}
                       </div>
@@ -160,7 +160,7 @@ export default function EducationTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingEducation(index)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
@@ -182,7 +182,7 @@ export default function EducationTab({
           
           <Button
             onClick={addEducation}
-            className="w-full bg-gradient-to-r from-[#007acc] to-[#4ec9b0] hover:from-[#4ec9b0] hover:to-[#007acc] text-white h-12"
+            className="w-full workspace-primary h-12"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Education

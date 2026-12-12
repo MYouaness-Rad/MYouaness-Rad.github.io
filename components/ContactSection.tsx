@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Mail, Phone, MapPin, Linkedin, Send, MessageSquare } from "lucide-react"
 import TerminalWindow from "./TerminalWindow"
 import { useStatusBar } from "@/context/StatusBarContext"
+import { config } from "@/lib/config"
 
 interface ResumeData {
   personalInfo: {
@@ -76,7 +77,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
     // FETCH BACKEND
     const response = await fetch(
-      "https://resume-backend-service.vercel.app/api/send-email",
+      `${config.API_BASE_URL}/api/send-email`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -87,8 +88,8 @@ const handleSubmit = async (e: React.FormEvent) => {
     // safely parse JSON
     const data = await response.json().catch(() => ({}))
 
-    if (!response.ok || data.error) {
-      throw new Error(data.error || `HTTP ${response.status}`)
+    if (!response.ok || data.error || (data.message && data.message.includes('Failed'))) {
+      throw new Error(data.error || data.message || `HTTP ${response.status}`)
     }
 
     // SUCCESS
@@ -127,31 +128,12 @@ const handleSubmit = async (e: React.FormEvent) => {
     <div
       className="transition-all duration-700 opacity-100 translate-y-0"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4" style={{ color: "var(--text-primary)" }}>
-            <span className="text-[#569cd6] font-mono">function</span>{" "}
-            <span className="text-[#4ec9b0]">getInTouch</span>
-            <span style={{ color: "var(--text-primary)" }}>()</span>
-          </h2>
-          <p className="max-w-xl mx-auto font-mono text-sm sm:text-base" style={{ color: "var(--text-secondary)" }}>
-            // Ready to collaborate on your next project
-          </p>
-        </div>
-
+      <div className="min-w-0">
         {/* Grid: stacks on mobile, 2 cols on large screens */}
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="grid gap-3 lg:grid-cols-2">
           {/* Contact Info */}
           <div className="space-y-6 sm:space-y-8">
-            <div
-              className="rounded-lg p-6 sm:p-8"
-              style={{
-                backgroundColor: "var(--vscode-bg)",
-                borderColor: "var(--vscode-border)",
-                border: "1px solid",
-              }}
-            >
+            <div className="editor-panel p-4 sm:p-6">
               <h3
                 className="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-3"
                 style={{ color: "var(--text-primary)" }}
@@ -175,7 +157,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                         // Open calendar booking in new tab
                         window.open('https://calendly.com/minayouaness/30min', '_blank')
                       }}
-                      className="text-[#007acc] hover:text-[#4ec9b0] transition-colors underline"
+                      className="editor-link underline"
                     >
                       Book a Call
                     </button>
@@ -197,7 +179,7 @@ const handleSubmit = async (e: React.FormEvent) => {
                       href={resumeData.personalInfo.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#007acc] hover:text-[#4ec9b0] transition-colors"
+                      className="editor-link"
                     >
                       View Profile
                     </a>
@@ -207,14 +189,7 @@ const handleSubmit = async (e: React.FormEvent) => {
             </div>
 
             {/* Status Card */}
-            <div
-              className="rounded-lg p-4 sm:p-6"
-              style={{
-                backgroundColor: "var(--vscode-bg)",
-                borderColor: "var(--vscode-border)",
-                border: "1px solid",
-              }}
-            >
+            <div className="editor-panel p-4 sm:p-6">
               <div className="rounded p-3 sm:p-4" style={{ backgroundColor: "var(--vscode-input-bg)" }}>
                 <code className="text-xs text-[#569cd6] font-mono block mb-2">// Available for opportunities</code>
                 <code className="text-xs text-[#ce9178] font-mono block">const status = "Open to new challenges";</code>
@@ -225,7 +200,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
           {/* Contact Form */}
           <div
-            className="rounded-lg p-6 sm:p-8 border border-[var(--vscode-border)] bg-[var(--vscode-bg)]">
+            className="editor-panel p-4 sm:p-6">
             <h3
               className="text-lg sm:text-xl font-bold mb-4 sm:mb-6 flex items-center gap-3"
               style={{ color: "var(--text-primary)" }}
@@ -236,40 +211,30 @@ const handleSubmit = async (e: React.FormEvent) => {
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               {["name", "email"].map((field) => (
                 <div key={field}>
-                  <label className="block text-[#569cd6] font-mono text-sm mb-1 sm:mb-2">{field}:</label>
+                  <label htmlFor={`contact-${field}`} className="mb-2 block font-mono text-sm text-[var(--workspace-accent-text)]">{field}:</label>
                   <input
                     type={field === "email" ? "email" : "text"}
+                    id={`contact-${field}`}
                     name={field}
                     value={formData[field as keyof typeof formData]}
                     onChange={handleInputChange}
                     placeholder={field === "email" ? "your.email@example.com" : "Your name"}
-                    className="w-full rounded px-3 sm:px-4 py-2 sm:py-3 focus:border-[#007acc] focus:outline-none transition-colors"
-                    style={{
-                      backgroundColor: "var(--vscode-input-bg)",
-                      borderColor: "var(--vscode-border)",
-                      border: "1px solid",
-                      color: "var(--text-primary)",
-                    }}
+                    className="w-full rounded border border-[var(--vscode-border)] bg-[var(--vscode-tab)] px-3 py-2 text-[var(--vscode-text)]"
                     required
                   />
                 </div>
               ))}
 
               <div>
-                <label className="block text-[#569cd6] font-mono text-sm mb-1 sm:mb-2">message:</label>
+                <label htmlFor="contact-message" className="mb-2 block font-mono text-sm text-[var(--workspace-accent-text)]">message:</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
                   rows={5}
                   placeholder="Tell me about your project..."
-                  className="w-full rounded px-3 sm:px-4 py-2 sm:py-3 focus:border-[#007acc] focus:outline-none transition-colors resize-none"
-                  style={{
-                    backgroundColor: "var(--vscode-input-bg)",
-                    borderColor: "var(--vscode-border)",
-                    border: "1px solid",
-                    color: "var(--text-primary)",
-                  }}
+                  className="w-full rounded border border-[var(--vscode-border)] bg-[var(--vscode-tab)] px-3 py-2 text-[var(--vscode-text)] resize-none"
                   required
                 />
               </div>
@@ -277,7 +242,7 @@ const handleSubmit = async (e: React.FormEvent) => {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#007acc] to-[#4ec9b0] hover:from-[#005a9e] hover:to-[#3a9d8a] text-white shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                className="workspace-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
                 size="lg"
               >
                 {isSubmitting ? (
@@ -298,7 +263,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
       {/* Terminal Window */}
       {showTerminal && (
-        <div className="fixed bottom-4 right-4 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl z-50">
+        <div className="workspace-contact-feedback">
           <TerminalWindow
             title="Message Sender"
             commands={terminalCommands}
@@ -323,7 +288,7 @@ function ContactItem({ icon, label, value }: { icon: React.ReactNode; label: str
     >
       <div className="p-2">{icon}</div>
       <div>
-        <p className="text-[#569cd6] font-mono text-xs sm:text-sm">{label}:</p>
+        <p className="text-[var(--workspace-accent-text)] font-mono text-xs sm:text-sm">{label}:</p>
         <p style={{ color: "var(--text-primary)" }} className="text-sm sm:text-base">
           {value}
         </p>

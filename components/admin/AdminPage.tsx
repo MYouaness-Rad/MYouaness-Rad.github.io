@@ -717,7 +717,7 @@ export default function AdminPage() {
           case 'f':
             e.preventDefault()
             // Use a more specific selector and cache it
-            const searchInput = document.querySelector('input[placeholder="Search..."]') as HTMLInputElement
+            const searchInput = document.querySelector<HTMLInputElement>('input[aria-label="Search resume data"]')
             searchInput?.focus()
             break
           case 'p':
@@ -762,9 +762,9 @@ export default function AdminPage() {
 
   if (isLoading || !optimisticData) {
     return (
-      <div className="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex items-center justify-center">
+      <div className="editor-state">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[#007acc] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-[var(--workspace-accent-text)] mx-auto mb-4"></div>
           <p>Loading admin panel...</p>
         </div>
       </div>
@@ -773,8 +773,7 @@ export default function AdminPage() {
 
   return (
     <ProtectedRoute>
-      <div className="h-screen bg-gradient-to-br from-[#0d1117] via-[#1e1e1e] to-[#0d1117] text-[#d4d4d4] flex flex-col">
-        {/* Sticky Header */}
+      <div className="admin-workspace">
         <AdminHeader
           username={username}
           searchQuery={searchQuery}
@@ -829,14 +828,12 @@ export default function AdminPage() {
             saveToCache(defaultResumeData, Date.now().toString())
           }}
           onClearCache={clearCache}
-          stats={stats}
+          onLogout={logout}
         />
 
-        {/* Scrollable Content Area */}
-        <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-[#30363d] scrollbar-track-[#0d1117] hover:scrollbar-thumb-[#4ec9b0] relative">
-          <div className="p-2 sm:p-4 lg:p-6">
+        <div className="admin-workspace-content">
             {/* Statistics Dashboard */}
-            <StatisticsDashboard resumeData={resumeData} stats={stats} />
+            <StatisticsDashboard stats={stats} />
 
             {/* Admin Tabs */}
             <AdminTabs
@@ -852,9 +849,6 @@ export default function AdminPage() {
               editingProject={editingProject}
               setEditingProject={setEditingProject}
             />
-          </div>
-          {/* Scroll indicator gradient */}
-          <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-[#0d1117] to-transparent pointer-events-none opacity-60"></div>
         </div>
 
         {/* Sticky Footer */}

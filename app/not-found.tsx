@@ -5,10 +5,10 @@ import { Home, FileCode } from "lucide-react"
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <div className="text-center px-4 py-20">
+    <div className="editor-state">
+      <div className="editor-panel p-6 text-center sm:p-10">
         <div className="mb-8">
-          <h1 className="text-9xl font-bold text-[var(--vscode-blue)] mb-4">404</h1>
+          <h1 className="mb-4 font-mono text-5xl font-semibold text-[var(--workspace-accent-text)]">404</h1>
           <h2 className="text-2xl font-semibold mb-4">Page Not Found</h2>
           <p className="text-[var(--vscode-descriptionForeground)] mb-8 max-w-md mx-auto">
             Looks like this file doesn't exist in the repository. The page you're looking for might have been moved or deleted.
@@ -18,7 +18,7 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Link
             href="/"
-            className="flex items-center gap-2 px-6 py-3 bg-[var(--vscode-blue)] hover:bg-[var(--vscode-blue)]/80 text-white rounded-lg transition-all duration-200 font-medium shadow-lg hover:shadow-xl transform hover:scale-105"
+            className="workspace-primary flex items-center gap-2 rounded px-4 py-2 font-medium"
           >
             <Home className="w-5 h-5" />
             <span>Back to Home</span>

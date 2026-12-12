@@ -13,7 +13,9 @@
     "dev:debug": "NODE_OPTIONS='--inspect' next dev",
     "lint": "next lint",
     "start": "next start",
-    "postexport": "next-sitemap"
+    "postexport": "next-sitemap",
+    "test:commands": "node scripts/commands.cjs test",
+    "sync:command-backend": "node scripts/commands.cjs sync"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

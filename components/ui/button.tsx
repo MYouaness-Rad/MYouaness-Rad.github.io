@@ -10,15 +10,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-[#007acc] to-[#0086d4] text-white shadow-lg hover:shadow-xl hover:from-[#005a9e] hover:to-[#006bb3] border border-[#007acc]/20",
+          "bg-primary text-primary-foreground border border-transparent hover:brightness-105",
         destructive:
-          "bg-gradient-to-r from-destructive to-red-600 text-white shadow-lg hover:shadow-xl hover:from-destructive/90 hover:to-red-600/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+          "bg-destructive text-white hover:brightness-105 focus-visible:ring-destructive/30",
         outline:
-          "border-2 bg-background/80 backdrop-blur-sm shadow-md hover:bg-accent hover:text-accent-foreground hover:shadow-lg dark:bg-input/20 dark:border-input dark:hover:bg-input/40 hover:border-primary/50",
+          "border border-border bg-background text-foreground hover:bg-accent hover:text-accent-foreground hover:border-ring",
         secondary:
-          "bg-gradient-to-r from-secondary to-secondary/90 text-secondary-foreground shadow-md hover:shadow-lg hover:from-secondary/90 hover:to-secondary/80",
+          "bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground",
         ghost:
-          "hover:bg-accent/80 hover:text-accent-foreground dark:hover:bg-accent/40 hover:shadow-md backdrop-blur-sm",
+          "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline decoration-2 underline-offset-8 transition-all hover:text-primary/80",
       },
       size: {

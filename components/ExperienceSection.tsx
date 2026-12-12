@@ -1,5 +1,8 @@
 "use client"
-import { Calendar, MapPin, ArrowDown, Briefcase, CheckCircle, ExternalLink } from "lucide-react"
+
+import { useWorkspace } from "@/context/WorkspaceContext"
+import { hasTechnology } from "@/lib/commands/catalog"
+import { Calendar, MapPin, Briefcase, CheckCircle, ExternalLink } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 
@@ -28,44 +31,40 @@ interface ExperienceSectionProps {
 }
 
 export default function ExperienceSection({ resumeData }: ExperienceSectionProps) {
+  const workspace = useWorkspace()
+  const selected = workspace.filters.experience
+  const tags = [...new Set(resumeData.experience.flatMap(role => role.technologies ?? []))].sort()
+  const visible = selected ? resumeData.experience.filter(role => hasTechnology(role.technologies ?? [], selected)) : resumeData.experience
   return (
-    <div className="max-w-6xl mx-auto lg:px-8">
-      {/* Section header */}
-      <div className="text-center mb-8 sm:mb-12">
-        <h2 className="text-xl sm:text-3xl font-bold mb-2 sm:mb-4 text-[var(--text-primary)]">
-          <span className="text-[var(--vscode-blue)] font-mono">class</span>{" "}
-          <span className="text-[var(--vscode-green)]">CareerJourney</span>
-        </h2>
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-[95%] mx-auto font-mono">
-          // Navigating through professional milestones and growth
-        </p>
-      </div>
-
+    <div className="min-w-0">
+      <label className="editor-toolbar text-sm !justify-start">
+        Experience technology
+        <select value={selected ?? ""} className="rounded border border-[var(--vscode-border)] bg-[var(--vscode-tab)] px-2 py-1"
+          onChange={event => workspace.filter("experience", event.target.value || null)}>
+          <option value="">All technologies</option>
+          {selected && !tags.includes(selected) && <option>{selected}</option>}
+          {tags.map(tag => <option key={tag}>{tag}</option>)}
+        </select>
+      </label>
       <div className="relative">
         {/* Vertical timeline line */}
-        <div className="absolute left-2 sm:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[var(--vscode-blue)] via-[var(--vscode-green)] to-[var(--vscode-yellow)] opacity-30"></div>
+        <div className="absolute left-2 sm:left-6 top-0 bottom-0 w-0.5 bg-[var(--vscode-border)]"></div>
 
-        <div className="space-y-8 sm:space-y-12">
-          {(!resumeData.experience || resumeData.experience.length === 0) ? (
+        <div className="space-y-4 pl-5 sm:pl-10">
+          {(!visible.length) ? (
             <div className="text-center py-8">
-              <p className="text-[var(--text-secondary)]">No experience data available</p>
+              <p className="text-[var(--text-secondary)]">No experience matches this filter.</p>
             </div>
           ) : (
-            resumeData.experience.map((exp, index) => (
-            <div key={exp.id} id={`experience-${exp.id}`} className="relative scroll-mt-24">
+            visible.map(exp => (
+            <div key={exp.id} id={`experience-${exp.id}`} data-workspace-highlight={workspace.highlight === `experience-${exp.id}` || undefined} className="relative scroll-mt-24">
               {/* Timeline marker */}
-              <div className="absolute left-1.5 sm:left-5 top-0 w-3 sm:w-4 h-3 sm:h-4 bg-[var(--vscode-blue)] rounded-full border-2 sm:border-4 border-[var(--bg-primary)] z-10 shadow-md shadow-[var(--vscode-blue)]/50"></div>
+              <div className="absolute -left-[17px] sm:-left-[20px] top-3 w-3 sm:w-4 h-3 sm:h-4 bg-[var(--workspace-accent)] rounded-full border-2 sm:border-4 border-[var(--vscode-bg)] z-10"></div>
 
               {/* Step card */}
               <div
-                className="bg-[var(--bg-tertiary)] border border-[var(--border-color)] rounded-lg p-3 sm:p-6 hover:border-[var(--vscode-blue)] transition-all duration-700 hover:shadow-lg hover:shadow-[var(--vscode-blue)]/10 transform relative translate-x-0 opacity-100"
-                style={{
-                  transitionDelay: `${index * 300}ms`,
-                  transitionProperty: "transform, opacity",
-                }}
+                className="editor-panel relative p-4 sm:p-6"
               >
-                {/* Triangle pointer */}
-                <div className="absolute -left-2 sm:-left-4 top-6 sm:top-8 w-0 h-0 border-t-6 sm:border-t-8 border-b-6 sm:border-b-8 border-r-6 sm:border-r-8 border-transparent border-r-[var(--bg-tertiary)]"></div>
 
                 {/* Card content */}
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
@@ -73,7 +72,7 @@ export default function ExperienceSection({ resumeData }: ExperienceSectionProps
                     {/* Title + Badge */}
                     <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-2">
                       <Briefcase className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 text-[var(--vscode-green)]" />
-                      <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] truncate">{exp.title}</h3>
+                      <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] break-words">{exp.title}</h3>
                       {exp.type && (
                         <Badge
                           variant="outline"
@@ -96,7 +95,7 @@ export default function ExperienceSection({ resumeData }: ExperienceSectionProps
                       </div>
                     </div>
 
-                    <p className="text-[var(--text-primary)] text-xs sm:text-sm mb-3 sm:mb-4 truncate">{exp.description}</p>
+                    <p className="text-[var(--text-primary)] text-sm leading-relaxed mb-3 sm:mb-4 break-words">{exp.description}</p>
                   </div>
                 </div>
 
@@ -148,7 +147,7 @@ export default function ExperienceSection({ resumeData }: ExperienceSectionProps
                           <Link
                             key={projectSlug}
                             href={`/projects/${projectSlug}`}
-                            className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-[var(--vscode-green)]/10 to-[var(--vscode-green)]/5 border border-[var(--vscode-green)]/30 hover:border-[var(--vscode-green)] hover:shadow-lg hover:shadow-[var(--vscode-green)]/20 transition-all duration-300 hover:scale-105"
+                            className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg editor-panel hover:border-[var(--workspace-accent)]"
                           >
                             <span className="text-xs sm:text-sm text-[var(--vscode-green)] font-semibold">
                               {project.name}
@@ -162,12 +161,6 @@ export default function ExperienceSection({ resumeData }: ExperienceSectionProps
                 )}
               </div>
 
-              {/* Down arrow */}
-              {index < resumeData.experience.length - 1 && (
-                <div className="absolute left-2 sm:left-6 -bottom-4 sm:-bottom-6 w-2 h-2">
-                  <ArrowDown className="w-3 h-3 sm:w-4 sm:h-4 text-[var(--vscode-blue)] opacity-60 animate-pulse" />
-                </div>
-              )}
             </div>
           ))
           )}

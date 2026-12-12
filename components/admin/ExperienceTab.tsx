@@ -83,8 +83,9 @@ export default function ExperienceTab({
   const updateAchievement = (expIndex: number, achIndex: number, value: string) => {
     if (!resumeData) return
     const newData = { ...resumeData }
-    if (newData.experience[expIndex].achievements) {
-      newData.experience[expIndex].achievements[achIndex] = value
+    const achievements = newData.experience[expIndex]?.achievements
+    if (achievements) {
+      achievements[achIndex] = value
       onUpdateResumeData(newData)
     }
   }
@@ -107,27 +108,27 @@ export default function ExperienceTab({
   }
 
   return (
-    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[#30363d] shadow-2xl">
-      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[#30363d]">
-        <CardTitle className="text-[#d4d4d4] flex items-center gap-3 text-xl">
-          <div className="w-8 h-8 bg-gradient-to-br from-[#007acc] to-[#4ec9b0] rounded-lg flex items-center justify-center">
+    <Card className="bg-gradient-to-br from-[#161b22] to-[#0d1117] border-[var(--vscode-border)] shadow-2xl">
+      <CardHeader className="bg-gradient-to-r from-[#0d1117] to-[#161b22] border-b border-[var(--vscode-border)]">
+        <CardTitle className="text-[var(--vscode-text)] flex items-center gap-3 text-xl">
+          <div className="w-8 h-8 bg-[var(--workspace-selection)] rounded-lg flex items-center justify-center">
             <Briefcase className="w-4 h-4 text-white" />
           </div>
           Professional Experience
         </CardTitle>
-        <CardDescription className="text-[#8b949e] text-base">
+        <CardDescription className="text-[var(--vscode-text-muted)] text-base">
           Manage your work experience and career history
         </CardDescription>
       </CardHeader>
       <CardContent className="p-8">
         <div className="space-y-6">
           {resumeData.experience.map((exp, index) => (
-            <div key={exp.id} className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 hover:border-[#007acc] transition-all duration-200">
+            <div key={exp.id} className="bg-[var(--vscode-bg)] border border-[var(--vscode-border)] rounded-xl p-6 hover:border-[var(--workspace-accent-text)] transition-all duration-200">
               {editingExperience === index ? (
                 // Edit Mode
                 <div className="space-y-4">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold text-[#007acc] flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-[var(--workspace-accent-text)] flex items-center gap-2">
                       <Edit className="w-4 h-4" />
                       Editing Experience
                     </h3>
@@ -136,7 +137,7 @@ export default function ExperienceTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingExperience(null)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <X className="w-4 h-4 mr-1" />
                         Cancel
@@ -154,58 +155,58 @@ export default function ExperienceTab({
                   
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Job Title</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Job Title</label>
                       <Input
                         value={exp.title}
                         onChange={createArrayHandler('experience', index, 'title')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., Senior Software Engineer"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Company</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Company</label>
                       <Input
                         value={exp.company}
                         onChange={createArrayHandler('experience', index, 'company')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., Tech Company Inc."
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Start Date</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Start Date</label>
                       <Input
                         value={exp.startDate}
                         onChange={createArrayHandler('experience', index, 'startDate')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., 2020-01"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#d4d4d4] mb-2">End Date</label>
+                      <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">End Date</label>
                       <Input
                         value={exp.endDate}
                         onChange={createArrayHandler('experience', index, 'endDate')}
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12"
                         placeholder="e.g., 2023-12 or Present"
                       />
                     </div>
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Description</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Description</label>
                     <Textarea
                       value={exp.description}
                       onChange={createArrayHandler('experience', index, 'description')}
-                      className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] min-h-[120px]"
+                      className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] min-h-[120px]"
                       placeholder="Describe your role, responsibilities, and key achievements..."
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Technologies</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Technologies</label>
                     <div className="flex flex-wrap gap-2 mb-2">
                       {exp.technologies.map((tech, techIndex) => (
-                        <Badge key={techIndex} className="bg-[#21262d] text-[#007acc] border-[#30363d] flex items-center gap-1">
+                        <Badge key={techIndex} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] flex items-center gap-1">
                           {tech}
                           <button
                             onClick={() => removeTechnology(index, techIndex)}
@@ -219,7 +220,7 @@ export default function ExperienceTab({
                     <div className="flex gap-2">
                       <Input
                         placeholder="Add technology (press Enter)"
-                        className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 flex-1"
+                        className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 flex-1"
                         onKeyPress={(e) => {
                           if (e.key === 'Enter') {
                             addTechnology(index, e.currentTarget.value)
@@ -236,7 +237,7 @@ export default function ExperienceTab({
                             input.value = ''
                           }
                         }}
-                        className="bg-[#007acc] hover:bg-[#4ec9b0] text-white"
+                        className="workspace-primary"
                       >
                         <Plus className="w-4 h-4" />
                       </Button>
@@ -244,14 +245,14 @@ export default function ExperienceTab({
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-[#d4d4d4] mb-2">Key Achievements</label>
+                    <label className="block text-sm font-medium text-[var(--vscode-text)] mb-2">Key Achievements</label>
                     <div className="space-y-2">
                       {exp.achievements?.map((achievement, achIndex) => (
                         <div key={achIndex} className="flex gap-2">
                           <Input
                             value={achievement}
                             onChange={(e) => updateAchievement(index, achIndex, e.target.value)}
-                            className="bg-[#0d1117] border-[#30363d] text-[#d4d4d4] focus:border-[#007acc] focus:ring-2 focus:ring-[#007acc]/20 transition-all duration-200 hover:border-[#4ec9b0] h-12 flex-1"
+                            className="bg-[var(--vscode-bg)] border-[var(--vscode-border)] text-[var(--vscode-text)] focus:border-[var(--workspace-accent-text)] focus:ring-2 focus:ring-[var(--workspace-accent)]/20 transition-all duration-200 hover:border-[var(--workspace-accent-text)] h-12 flex-1"
                             placeholder="Enter a key achievement..."
                           />
                           <Button
@@ -268,7 +269,7 @@ export default function ExperienceTab({
                     <Button
                       size="sm"
                       onClick={() => addAchievement(index)}
-                      className="mt-2 bg-[#007acc] hover:bg-[#4ec9b0] text-white"
+                      className="mt-2 workspace-primary"
                     >
                       <Plus className="w-4 h-4 mr-1" />
                       Add Achievement
@@ -280,9 +281,9 @@ export default function ExperienceTab({
                 <>
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
-                      <h3 className="text-lg font-semibold text-[#d4d4d4] mb-1">{exp.title}</h3>
-                      <p className="text-[#007acc] font-medium mb-2">{exp.company}</p>
-                      <div className="flex items-center gap-4 text-sm text-[#8b949e]">
+                      <h3 className="text-lg font-semibold text-[var(--vscode-text)] mb-1">{exp.title}</h3>
+                      <p className="text-[var(--workspace-accent-text)] font-medium mb-2">{exp.company}</p>
+                      <div className="flex items-center gap-4 text-sm text-[var(--vscode-text-muted)]">
                         <span>{exp.startDate} - {exp.endDate || 'Present'}</span>
                       </div>
                     </div>
@@ -291,7 +292,7 @@ export default function ExperienceTab({
                         size="sm"
                         variant="outline"
                         onClick={() => setEditingExperience(index)}
-                        className="border-[#30363d] text-[#d4d4d4] hover:bg-[#21262d] hover:border-[#007acc]"
+                        className="border-[var(--vscode-border)] text-[var(--vscode-text)] hover:bg-[var(--vscode-tab)] hover:border-[var(--workspace-accent-text)]"
                       >
                         <Edit className="w-4 h-4 mr-1" />
                         Edit
@@ -307,12 +308,12 @@ export default function ExperienceTab({
                     </div>
                   </div>
                   
-                  <p className="text-[#8b949e] mb-4">{exp.description}</p>
+                  <p className="text-[var(--vscode-text-muted)] mb-4">{exp.description}</p>
                   
                   {exp.achievements && exp.achievements.length > 0 && (
                     <div className="mb-4">
-                      <h4 className="text-sm font-medium text-[#d4d4d4] mb-2">Key Achievements:</h4>
-                      <ul className="list-disc list-inside space-y-1 text-sm text-[#8b949e]">
+                      <h4 className="text-sm font-medium text-[var(--vscode-text)] mb-2">Key Achievements:</h4>
+                      <ul className="list-disc list-inside space-y-1 text-sm text-[var(--vscode-text-muted)]">
                         {exp.achievements.map((achievement, achIndex) => (
                           <li key={achIndex}>{achievement}</li>
                         ))}
@@ -323,7 +324,7 @@ export default function ExperienceTab({
                   {exp.technologies && exp.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                       {exp.technologies.map((tech, techIndex) => (
-                        <Badge key={techIndex} className="bg-[#21262d] text-[#007acc] border-[#30363d] hover:bg-[#007acc] hover:text-[#0d1117] transition-colors">
+                        <Badge key={techIndex} className="bg-[var(--vscode-tab)] text-[var(--workspace-accent-text)] border-[var(--vscode-border)] hover:bg-[var(--workspace-accent)] hover:text-[#0d1117] transition-colors">
                           {tech}
                         </Badge>
                       ))}
@@ -336,7 +337,7 @@ export default function ExperienceTab({
           
           <Button
             onClick={addExperience}
-            className="w-full bg-gradient-to-r from-[#007acc] to-[#4ec9b0] hover:from-[#4ec9b0] hover:to-[#007acc] text-white h-12"
+            className="w-full workspace-primary h-12"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Experience

@@ -581,3 +581,32 @@ This portfolio site demonstrates:
 - **Production Quality**: Fully deployed, maintained, and documented
 
 The project showcases not just the work being presented, but the skills and thinking behind building scalable, cost-efficient applications — exactly what employers and clients want to see in a developer portfolio.
+
+## Command Terminal
+
+Open the terminal from the activity bar, hero, status bar, or with Ctrl/⌘ + backtick. The workspace settings can reassign or disable the shortcut. Start with `help`, `ls projects`, `filter projects React`, or `sidebar hide`. These commands run locally. Visitors can also use the regular explorer, filters, and editor tabs.
+
+The terminal parses deterministic commands before making provider requests. `context/WorkspaceContext.tsx` owns workspace actions and state. `lib/commands/contract.ts` defines the request, result, and tool schemas. `lib/commands/registry.ts` assigns capabilities and confirmation rules. The backend resolves catalog reads and proposes UI actions. The client validates each proposal and reports the results of applying it.
+
+### Working on tools
+
+Add the argument schema and policy to the contract and registry. Route browser actions through the workspace context and handle server reads in the orchestrator. Add or update the provider’s advertised capabilities, then update the command tests. Run `npm run test:commands` and `npx tsc --noEmit --incremental false`.
+
+### Configuring the Vercel service
+
+Run `npm run sync:command-backend -- ../resume-backend-service` before reviewing and publishing changes in the backend checkout. This copies the endpoint and shared tool definitions and regenerates the catalog from the frontend résumé. It copies the selected public fields rather than the raw résumé JSON. Re-run it when the catalog or contract changes. Run `npm install` in the backend checkout to update its lockfile when dependencies change.
+
+Configure these variables in the backend’s Vercel project:
+
+| Variable | Purpose |
+| --- | --- |
+| `COMMAND_AI_ENABLED` | Set to `true` when ready to allow AI traffic |
+| `COMMAND_ALLOWED_ORIGINS` | Comma-separated exact frontend origins, including the confirmed Pages origin and explicit preview origins |
+| `OPENAI_API_KEY` | Server-only key for the terminal’s OpenAI project |
+| `COMMAND_MODEL` | Optional Responses-compatible model override. Default is `gpt-6-luna` |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Server-only quota store connection |
+| `COMMAND_QUOTA_SALT` | Server-only random secret for hashing IP and session quota identifiers |
+
+Set `NEXT_PUBLIC_COMMAND_API_URL` to the full `/api/command-terminal` endpoint in the frontend build environment or GitHub repository variables. Keep this variable unset for a local-only terminal. Preview with the exact site origin, confirm a live request and a rate-limited request, then enable the production configuration. To roll back, turn off `COMMAND_AI_ENABLED` and redeploy the API. After the new frontend and backend are live, retire the legacy `/api/ai-chat` route once traffic and callers have been checked.
+
+The hero uses the supplied black-and-yellow portrait as a local WebP. Its framing adapts to the desktop and mobile layouts.

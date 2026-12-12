@@ -3,6 +3,7 @@ import { config } from '@/lib/config'
 import localResumeData from '@/data/resume.json'
 
 interface ResumeData {
+  highlights?: string
   personalInfo: {
     name: string
     email: string
@@ -28,7 +29,7 @@ interface ResumeData {
     degree: string
     institution: string
     year: string
-    gpa: string
+    gpa?: string
   }>
   certifications: Array<{
     name: string
@@ -69,27 +70,28 @@ interface ResumeData {
   additionalInfo: string
 }
 
+const bundledResume: ResumeData = {
+  ...localResumeData,
+  personalInfo: { ...localResumeData.personalInfo, github: "", website: "", summary: localResumeData.highlights },
+  certifications: localResumeData.certifications.map(cert => ({ ...cert, verify: cert.verify ?? "", pathway: cert.pathway ?? [] })),
+}
+
 export const useResumeData = () => {
-  const [resumeData, setResumeData] = useState<ResumeData | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [resumeData, setResumeData] = useState<ResumeData | null>(bundledResume)
+  const [loading, setLoading] = useState(!bundledResume)
   const [error, setError] = useState<string | null>(null)
   const [retryCount, setRetryCount] = useState(0)
 
   useEffect(() => {
     const fetchResumeData = async () => {
       try {
-        setLoading(true)
         setError(null)
-        
-        // Use local resume data first (for static sites)
-        // This ensures the latest data including Radwell experience is always shown
-        if (localResumeData) {
-          console.log('Using local resume data, first experience:', localResumeData.experience?.[0]?.company)
-          setResumeData(localResumeData as ResumeData)
-          setLoading(false)
+        if (bundledResume) {
+          setResumeData(bundledResume)
           return
         }
-        
+        setLoading(true)
+
         // Fallback: Try to fetch from API if local data is not available
         if (config.API_BASE_URL && typeof window !== 'undefined') {
           try {

@@ -9,12 +9,8 @@ export default function GitHubPage() {
   const emails = ["minaragaie@hotmail.com", "myouaness@radwell.com"]
 
   return (
-    <div className="min-h-screen bg-[var(--vscode-editor-bg)] text-[var(--vscode-editor-foreground)]">
-    
-
-      {/* <main className="px-4 md:px-8"> */}
-        <GitHubActivity username={username} emails={emails} />
-      {/* </main> */}
+    <div className="editor-route bg-[var(--vscode-bg)] text-[var(--vscode-text)]">
+      <GitHubActivity username={username} emails={emails} />
     </div>
   )
 }

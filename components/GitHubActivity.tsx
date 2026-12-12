@@ -828,7 +828,7 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
           <p className="text-[var(--vscode-text-muted)] mb-4">{error}</p>
           <button 
             onClick={() => window.location.reload()}
-            className="px-4 py-2 bg-[var(--vscode-blue)] text-white rounded-lg hover:bg-[var(--vscode-blue)]/80 transition-colors"
+            className="px-4 py-2 workspace-primary rounded-lg transition-colors"
           >
             Try Again
           </button>
@@ -838,17 +838,17 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
   }
 
   return (
-    <div className="min-h-screen bg-[var(--vscode-editor-bg)] text-[var(--vscode-editor-foreground)]">
+    <div className="min-h-screen bg-[var(--vscode-bg)] text-[var(--vscode-text)]">
       {/* Header Section */}
-      <div className="bg-gradient-to-r from-[var(--vscode-blue)]/10 to-[var(--vscode-green)]/10 border-b border-[var(--vscode-border)]">
+      <div className="editor-route-header">
         <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-6 md:py-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-center gap-3 md:gap-4">
-              <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-[var(--vscode-blue)] to-[var(--vscode-green)] rounded-xl flex items-center justify-center">
-                <Github className="w-6 h-6 md:w-8 md:h-8 text-white" />
+              <div className="editor-file-icon size-12 flex items-center justify-center">
+                <Github className="w-6 h-6 md:w-8 md:h-8 text-[var(--workspace-accent-text)]" />
               </div>
               <div>
-                <h1 className="text-2xl md:text-3xl font-bold text-[var(--vscode-text)]">@{username}</h1>
+                <h1 className="text-2xl md:text-3xl font-bold break-all text-[var(--vscode-text)]">@{username}</h1>
                 <p className="text-sm md:text-base text-[var(--vscode-text-muted)]">GitHub Activity Dashboard</p>
               </div>
             </div>
@@ -863,74 +863,29 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
       </div>
 
       <div className="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-6 md:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Left Sidebar - Year Selector */}
-          <div className="lg:col-span-1">
-            <div className="bg-[var(--vscode-sidebar)] border border-[var(--vscode-border)] rounded-xl p-4 sticky top-4">
-              <h3 className="text-sm font-semibold text-[var(--vscode-text-muted)] mb-3">Year</h3>
-              <div className="space-y-1">
-                {Array.from({ length: 12 }, (_, i) => new Date().getFullYear() - i).map((year) => (
-                  <button
-                    key={year}
-                    onClick={() => setSelectedYear(year)}
-                    className={`w-full text-left px-3 py-2 rounded-md text-sm transition-colors ${
-                      selectedYear === year
-                        ? 'bg-[var(--vscode-blue)] text-white'
-                        : 'text-[var(--vscode-text-muted)] hover:text-[var(--vscode-text)] hover:bg-[var(--vscode-border)]'
-                    }`}
-                  >
-                    {year}
-                  </button>
+        <div className="activity-workspace">
+          <div className="editor-panel activity-workspace-filter">
+            <label>
+              <span>Year</span>
+              <select value={selectedYear} onChange={(event) => setSelectedYear(Number(event.target.value))}>
+                {Array.from({ length: 12 }, (_, index) => new Date().getFullYear() - index).map((year) => (
+                  <option key={year}>{year}</option>
                 ))}
-              </div>
-            </div>
+              </select>
+            </label>
           </div>
-
-          {/* Main Content */}
-          <div className="lg:col-span-3 space-y-6">
-            {/* Tab Navigation */}
-            <div className="flex flex-col sm:flex-row gap-1 sm:space-x-1 bg-[var(--vscode-sidebar)] rounded-lg p-1 border border-[var(--vscode-border)]">
-              <button
-                onClick={() => setActiveTab('activity')}
-                className={`w-full sm:flex-1 py-2 px-3 md:px-4 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'activity'
-                    ? 'bg-[var(--vscode-blue)] text-white shadow-sm'
-                    : 'text-[var(--vscode-text-muted)] hover:text-[var(--vscode-text)]'
-                }`}
-              >
-                <div className="flex items-center justify-center space-x-2">
-                  <Calendar className="w-4 h-4" />
-                  <span>Activity</span>
-                </div>
-              </button>
-              <button
-                onClick={() => setActiveTab('repos')}
-                className={`w-full sm:flex-1 py-2 px-3 md:px-4 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'repos'
-                    ? 'bg-[var(--vscode-blue)] text-white shadow-sm'
-                    : 'text-[var(--vscode-text-muted)] hover:text-[var(--vscode-text)]'
-                }`}
-              >
-                <div className="flex items-center justify-center space-x-2">
-                  <Code className="w-4 h-4" />
-                  <span>Repositories</span>
-                </div>
-              </button>
-              <button
-                onClick={() => setActiveTab('languages')}
-                className={`w-full sm:flex-1 py-2 px-3 md:px-4 rounded-md text-sm font-medium transition-all ${
-                  activeTab === 'languages'
-                    ? 'bg-[var(--vscode-blue)] text-white shadow-sm'
-                    : 'text-[var(--vscode-text-muted)] hover:text-[var(--vscode-text)]'
-                }`}
-              >
-                <div className="flex items-center justify-center space-x-2">
-                  <Activity className="w-4 h-4" />
-                  <span>Languages</span>
-                </div>
-              </button>
-            </div>
-
+          <div className="activity-workspace-content space-y-4">
+            <nav aria-label="GitHub activity views" className="editor-panel activity-workspace-tabs">
+              {([
+                { id: "activity", label: "Activity", Icon: Calendar },
+                { id: "repos", label: "Repositories", Icon: Code },
+                { id: "languages", label: "Languages", Icon: Activity },
+              ] as const).map(({ id, label, Icon }) => (
+                <button key={id} type="button" className="workspace-action" onClick={() => setActiveTab(id)} aria-pressed={activeTab === id}>
+                  <Icon aria-hidden="true" size={16} />{label}
+                </button>
+              ))}
+            </nav>
             {/* Tab Content */}
             {activeTab === 'activity' && (
               <div className="space-y-6">
@@ -939,7 +894,7 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
 
                 {/* Activity Overview */}
                 {stats && (
-              <div className="bg-[var(--vscode-sidebar)] border border-[var(--vscode-border)] rounded-xl p-6">
+              <div className="editor-panel p-6">
                 <h2 className="text-xl font-bold text-[var(--vscode-text)] mb-4">Contributed to ({selectedYear})</h2>
                 <div className="space-y-2 mb-6">
                   {(() => {
@@ -1026,7 +981,7 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
 
             {/* Contribution Activity Timeline */}
             {stats && activityMonths.length > 0 && (
-              <div className="bg-[var(--vscode-sidebar)] border border-[var(--vscode-border)] rounded-xl p-6">
+              <div className="editor-panel p-6">
                 <h2 className="text-xl font-bold text-[var(--vscode-text)] mb-4">Contribution activity</h2>
                 {activityMonths.slice(0, 3).map((month) => {
                   const monthData = groupedActivity[month]
@@ -1068,18 +1023,18 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
                               const commitCount = repoCommits.reduce((sum, e) => sum + (e.count || 1), 0)
                               const maxCommits = Math.max(...Object.values(commitsByRepo).map(rc => rc.reduce((sum, e) => sum + (e.count || 1), 0)))
                               return (
-                                <div key={repoFullName} className="flex items-center gap-3">
-                                  <span className="text-sm font-mono text-[var(--vscode-text)] min-w-[200px]">
+                                <div key={repoFullName} className="activity-repository-row">
+                                  <span className="activity-repository-name">
                                     {isPrivate ? displayRepoName : `${owner}/${displayRepoName}`}
                                     {isPrivate && <span className="ml-2 text-xs">🔒</span>}
                                   </span>
-                                  <div className="flex-1 bg-[var(--vscode-border)] rounded-full h-2">
+                                  <div className="activity-repository-meter bg-[var(--vscode-border)] rounded-full h-2">
                                     <div
                                       className="bg-green-500 h-2 rounded-full"
                                       style={{ width: `${(commitCount / maxCommits) * 100}%` }}
                                     />
                                   </div>
-                                  <span className="text-sm text-[var(--vscode-text-muted)] min-w-[60px] text-right">
+                                  <span className="text-sm text-[var(--vscode-text-muted)]">
                                     {commitCount} commits
                                   </span>
                                 </div>
@@ -1118,8 +1073,8 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
                               const isPrivate = repoFullName.includes('[Private]')
                               const [owner] = repoFullName.split('/')
                               return (
-                                <div key={repoFullName} className="flex items-center gap-3">
-                                  <span className="text-sm font-mono text-[var(--vscode-text)] min-w-[200px]">
+                                <div key={repoFullName} className="activity-repository-row">
+                                  <span className="activity-repository-name">
                                     {isPrivate ? displayRepoName : `${owner}/${displayRepoName}`}
                                     {isPrivate && <span className="ml-2 text-xs">🔒</span>}
                                   </span>
@@ -1174,8 +1129,8 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
                               const isPrivate = repoFullName.includes('[Private]')
                               const [owner] = repoFullName.split('/')
                               return (
-                                <div key={repoFullName} className="flex items-center gap-3">
-                                  <span className="text-sm font-mono text-[var(--vscode-text)] min-w-[200px]">
+                                <div key={repoFullName} className="activity-repository-row">
+                                  <span className="activity-repository-name">
                                     {isPrivate ? displayRepoName : `${owner}/${displayRepoName}`}
                                     {isPrivate && <span className="ml-2 text-xs">🔒</span>}
                                   </span>
@@ -1215,14 +1170,14 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
                   {repos.map((repo, index) => (
                     <div
                       key={`${repo.name}-${index}-${repo.html_url}`}
-                      className="group bg-[var(--vscode-sidebar)] border border-[var(--vscode-border)] rounded-xl p-3 sm:p-4 md:p-6 hover:border-[var(--vscode-blue)] hover:shadow-lg transition-all duration-300"
+                      className="group editor-panel p-3 sm:p-4 md:p-6 hover:border-[var(--vscode-blue)] hover:shadow-lg transition-all duration-300"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3 sm:mb-4">
                         <div className="flex items-start gap-2 sm:gap-3 flex-1 min-w-0">
                           <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center flex-shrink-0 ${
                             repo.visibility === 'private' 
                               ? 'bg-gradient-to-br from-amber-500 to-orange-500' 
-                              : 'bg-gradient-to-br from-[var(--vscode-blue)] to-[var(--vscode-green)]'
+                              : 'bg-gradient-to-br from-[var(--workspace-accent)] to-[var(--workspace-accent)]'
                           }`}>
                             {repo.visibility === 'private' ? (
                               <Eye className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
@@ -1269,7 +1224,7 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
                         <div className="mb-3 sm:mb-4">
                           <a
                             href={`/projects/${projectRepoNameToSlug.get(repo.full_name.split('/')[1].toLowerCase())}/`}
-                            className="inline-flex items-center justify-center gap-2 px-3 py-2 sm:py-1.5 rounded-lg bg-[var(--vscode-blue)] text-white hover:bg-[var(--vscode-blue)]/90 text-xs transition-colors min-h-[44px] sm:min-h-0 w-full sm:w-auto"
+                            className="inline-flex items-center justify-center gap-2 px-3 py-2 sm:py-1.5 rounded-lg workspace-primary text-xs transition-colors min-h-[44px] sm:min-h-0 w-full sm:w-auto"
                             title="View project details"
                           >
                             <Code className="w-3.5 h-3.5" />
@@ -1336,7 +1291,7 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
               <div className="space-y-6">
                 <h2 className="text-xl md:text-2xl font-bold text-[var(--vscode-text)] mb-4 md:mb-6">Language Distribution</h2>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-[var(--vscode-sidebar)] border border-[var(--vscode-border)] rounded-xl p-6">
+                  <div className="editor-panel p-6">
                     <h3 className="text-lg font-semibold text-[var(--vscode-text)] mb-4">By Repository Count</h3>
                     <div className="space-y-3">
                       {Object.entries(stats.languages)
@@ -1367,7 +1322,7 @@ const GitHubActivity: React.FC<GitHubActivityProps> = ({ username, emails = [] }
                         ))}
                     </div>
                   </div>
-                  <div className="bg-[var(--vscode-sidebar)] border border-[var(--vscode-border)] rounded-xl p-6">
+                  <div className="editor-panel p-6">
                     <h3 className="text-lg font-semibold text-[var(--vscode-text)] mb-4">Language Overview</h3>
                     <div className="space-y-4">
                       <div className="text-center">

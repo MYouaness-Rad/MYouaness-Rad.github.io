@@ -216,8 +216,8 @@ const TerminalWindow = memo(({
           {typingAnimation && terminalText}
           
           {isProcessing && (
-            <div className="flex items-center gap-2 text-[#4ec9b0] mt-1">
-              <div className="w-2 h-2 bg-[#4ec9b0] rounded-full animate-pulse" />
+            <div className="flex items-center gap-2 text-[var(--workspace-accent-text)] mt-1">
+              <div className="w-2 h-2 bg-[var(--workspace-accent)] rounded-full animate-pulse" />
               <span>Processing...</span>
             </div>
           )}

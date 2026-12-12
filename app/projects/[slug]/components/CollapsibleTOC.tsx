@@ -1,69 +1,48 @@
 "use client"
-import { useState } from "react"
-import { ChevronRight, ChevronDown } from "lucide-react"
-import { HeadingNode } from "./useProjectScroll"
-import { getLevelStyles } from "./LevelStyles"
+
+import { useState, type MouseEvent } from "react"
+import { ChevronDown, ChevronRight } from "lucide-react"
+import type { Heading } from "./useProjectScroll"
 
 interface CollapsibleTOCProps {
-  node: HeadingNode
+  node: Heading
   activeId: string
-  onTOCClick: (e: React.MouseEvent, id: string) => void
+  onSelect: (event: MouseEvent<HTMLAnchorElement>, id: string) => void
+  searching: boolean
 }
 
-export function CollapsibleTOCItem({ node, activeId, onTOCClick }: CollapsibleTOCProps) {
-  const [isExpanded, setIsExpanded] = useState(true)
-  const isActive = activeId === node.id
+export function CollapsibleTOCItem({ node, activeId, onSelect, searching }: CollapsibleTOCProps) {
+  const [expanded, setExpanded] = useState(node.level < 3)
   const hasChildren = node.children.length > 0
-
-  const styles = getLevelStyles(node.level)
+  const open = expanded || searching
 
   return (
-    <div className={styles.spacing}>
-      <div 
-        className={`flex items-start gap-2 cursor-pointer select-none group/toc-item hover:opacity-80 transition-opacity duration-150 ${styles.indent}`}
-        onClick={(e) => {
-          e.stopPropagation()
-          setIsExpanded(!isExpanded)
-        }}
-      >
-        <span className="flex-shrink-0 mt-1 transition-all duration-150">
-          {hasChildren ? (
-            isExpanded ? (
-              <ChevronDown className={`${styles.iconSize} text-blue-400 group-hover/toc-item:text-blue-300`} />
-            ) : (
-              <ChevronRight className={`${styles.iconSize} text-blue-400 group-hover/toc-item:text-blue-300`} />
-            )
-          ) : (
-            <div className={`${styles.iconSize}`} />
-          )}
-        </span>
-        
-        <a
-          href={`#${node.id}`}
-          onClick={(e) => onTOCClick(e, node.id)}
-          className={`flex-1 block rounded transition-all duration-150 ${styles.textSize} ${styles.padding} ${
-            isActive 
-              ? "font-semibold bg-blue-600/20 text-white border-l-2 border-blue-400" 
-              : "hover:bg-white/5 text-gray-300 hover:text-white"
-          }`}
-        >
+    <li>
+      <div className="project-outline-row">
+        {hasChildren && !searching ? (
+          <button
+            type="button"
+            aria-label={`${open ? "Collapse" : "Expand"} ${node.text}`}
+            aria-expanded={open}
+            aria-controls={`outline-${node.id}`}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {open ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
+          </button>
+        ) : (
+          <span aria-hidden="true" />
+        )}
+        <a href={`#${node.id}`} onClick={(event) => onSelect(event, node.id)} aria-current={activeId === node.id ? "location" : undefined}>
           {node.text}
         </a>
       </div>
-      
-      {hasChildren && isExpanded && (
-        <div>
-          {node.children.map((child, index) => (
-            <CollapsibleTOCItem
-              key={child.id || `toc-${index}-${child.text?.slice(0, 10)}`}
-              node={child}
-              activeId={activeId}
-              onTOCClick={onTOCClick}
-            />
+      {hasChildren && (
+        <ul id={`outline-${node.id}`} className="project-outline-list" hidden={!open}>
+          {node.children.map((child) => (
+            <CollapsibleTOCItem key={child.id} node={child} activeId={activeId} onSelect={onSelect} searching={searching} />
           ))}
-        </div>
+        </ul>
       )}
-    </div>
+    </li>
   )
 }
-

@@ -1,217 +1,135 @@
 "use client"
-import React, { useEffect, useState, useRef, useCallback } from "react"
-import { Heading } from "./TableOfContents"
 
-export interface HeadingNode extends Heading {
-  children: HeadingNode[]
-  parent?: HeadingNode
+import { useCallback, useEffect, useState, type MouseEvent, type RefObject } from "react"
+
+export interface Heading {
+  id: string
+  text: string
+  level: number
+  children: Heading[]
 }
 
-export function useReadingProgress() {
-  const [readingProgress, setReadingProgress] = useState(0)
+function getHeadingTree(elements: HTMLElement[]) {
+  const roots: Heading[] = []
+  const parents: Heading[] = []
 
-  useEffect(() => {
-    const mainElement = document.getElementById("main-content")
-    if (!mainElement) return
-
-    let rafId: number | null = null
-
-    const updateProgress = () => {
-      if (rafId) return
-
-      rafId = requestAnimationFrame(() => {
-        const scrollTop = mainElement.scrollTop
-        const scrollHeight = mainElement.scrollHeight - mainElement.clientHeight
-        setReadingProgress(scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0)
-        rafId = null
-      })
-    }
-
-    mainElement.addEventListener("scroll", updateProgress, { passive: true })
-    updateProgress()
-
-    return () => {
-      mainElement.removeEventListener("scroll", updateProgress)
-      if (rafId) cancelAnimationFrame(rafId)
-    }
-  }, [])
-
-  return readingProgress
-}
-
-export function useActiveHeading(
-  headings: Heading[],
-  isScrollingProgrammatically?: React.MutableRefObject<boolean>
-) {
-  const [activeId, setActiveId] = useState("")
-  const headingElementsRef = useRef<Map<string, HTMLElement>>(new Map())
-  const rafIdRef = useRef<number | null>(null)
-
-  // Update URL hash when activeId changes
-  useEffect(() => {
-    if (activeId && !isScrollingProgrammatically?.current) {
-      history.replaceState(null, "", `#${activeId}`)
-    }
-  }, [activeId, isScrollingProgrammatically])
-
-  useEffect(() => {
-    const mainElement = document.getElementById("main-content")
-    if (!mainElement || headings.length === 0) return
-
-    // Cache DOM elements for all headings
-    headingElementsRef.current.clear()
-    headings.forEach((heading) => {
-      const el = document.getElementById(heading.id)
-      if (el) {
-        headingElementsRef.current.set(heading.id, el)
-      }
-    })
-
-    const mainOffsetTop = mainElement.offsetTop
-
-    const onScroll = () => {
-      if (isScrollingProgrammatically?.current) {
-        return
-      }
-
-      // Use RAF to throttle scroll events
-      if (rafIdRef.current !== null) {
-        return // Already scheduled, skip this event
-      }
-
-      rafIdRef.current = requestAnimationFrame(() => {
-        const scrollPos = mainElement.scrollTop + 150
-        let active = headings[0]?.id || ""
-
-        // Find the active heading
-        for (const heading of headings) {
-          const el = headingElementsRef.current.get(heading.id)
-          if (el) {
-            const elementTop = el.offsetTop - mainOffsetTop
-            if (elementTop <= scrollPos) {
-              active = heading.id
-            }
-          }
-        }
-
-        // Only update if changed
-        setActiveId((prev) => (prev !== active ? active : prev))
-
-        rafIdRef.current = null
-      })
-    }
-
-    mainElement.addEventListener("scroll", onScroll, { passive: true })
-    onScroll()
-
-    return () => {
-      mainElement.removeEventListener("scroll", onScroll)
-      if (rafIdRef.current) {
-        cancelAnimationFrame(rafIdRef.current)
-      }
-      headingElementsRef.current.clear()
-    }
-  }, [headings, isScrollingProgrammatically])
-
-  return activeId
-}
-
-export function useHeadingExtraction(markdownContent: string) {
-  const [headings, setHeadings] = useState<Heading[]>([])
-  const [headingTree, setHeadingTree] = useState<HeadingNode[]>([])
-
-  useEffect(() => {
-    if (!markdownContent) return
-
-    const extractHeadings = () => {
-      const article = document.querySelector("article")
-      if (!article) {
-        return false
-      }
-
-      const nodes = Array.from(article.querySelectorAll("h1, h2, h3, h4")) as HTMLElement[]
-      
-      // Only extract if we have headings with IDs
-      if (nodes.length === 0 || !nodes[0]?.id) {
-        return false
-      }
-      
-      const extracted = nodes.map((h) => ({
-        id: h.id,
-        text: h.textContent || "",
-        level: parseInt(h.tagName.substring(1)),
-      }))
-
-      setHeadings(extracted)
-      
-      // Build tree structure
-      const tree = buildHeadingTree(extracted)
-      setHeadingTree(tree)
-      
-      return true
-    }
-
-    // Try immediate extraction first
-    if (extractHeadings()) {
-      return
-    }
-
-    // If not ready, use MutationObserver to detect when headings are added
-    const article = document.querySelector("article")
-    if (!article) return
-
-    const observer = new MutationObserver((mutations) => {
-      // Check if any heading elements were added
-      const hasHeadings = mutations.some(mutation => 
-        Array.from(mutation.addedNodes).some(node => 
-          node instanceof HTMLElement && /^H[1-6]$/.test(node.tagName)
-        )
-      )
-
-      if (hasHeadings && extractHeadings()) {
-        observer.disconnect()
-      }
-    })
-
-    observer.observe(article, {
-      childList: true,
-      subtree: true,
-    })
-
-    return () => observer.disconnect()
-  }, [markdownContent])
-
-  return { headings, headingTree }
-}
-
-// Build hierarchical tree from flat heading list
-function buildHeadingTree(headings: Heading[]): HeadingNode[] {
-  const root: HeadingNode[] = []
-  const stack: HeadingNode[] = []
-
-  headings.forEach((heading) => {
-    const node: HeadingNode = {
-      ...heading,
+  for (const element of elements) {
+    const heading = {
+      id: element.id,
+      text: element.textContent ?? "",
+      level: Number(element.tagName[1]),
       children: [],
     }
+    while (parents.length && parents[parents.length - 1].level >= heading.level) parents.pop()
+    const parent = parents[parents.length - 1]
+    const siblings = parent ? parent.children : roots
+    siblings.push(heading)
+    parents.push(heading)
+  }
 
-    // Find parent - the last heading with a lower level
-    while (stack.length > 0 && stack[stack.length - 1].level >= node.level) {
-      stack.pop()
+  return roots
+}
+
+function findFragment(article: HTMLElement, hash: string) {
+  let id: string
+  try {
+    id = decodeURIComponent(hash.slice(1))
+  } catch {
+    return undefined
+  }
+  if (!id) return undefined
+  const exact = document.getElementById(id)
+  if (exact && article.contains(exact)) return exact
+  return Array.from(article.querySelectorAll<HTMLElement>("[data-project-heading]"))
+    .find((element) => element.dataset.projectHeading === id)
+}
+
+export function useProjectScroll(
+  scrollRef: RefObject<HTMLDivElement | null>,
+  articleRef: RefObject<HTMLElement | null>,
+  markdownContent: string,
+  ready: boolean,
+) {
+  const [headingTree, setHeadingTree] = useState<Heading[]>([])
+  const [activeId, setActiveId] = useState("")
+  const [progress, setProgress] = useState(0)
+
+  const scrollToFragment = useCallback((hash: string, focus: boolean) => {
+    const reader = scrollRef.current
+    const article = articleRef.current
+    if (!reader || !article) return false
+    const target = findFragment(article, hash)
+    if (!target) return false
+
+    const targetStyle = getComputedStyle(target)
+    const offset = Number.parseFloat(targetStyle.scrollMarginTop) || 20
+    const top = target.getBoundingClientRect().top - reader.getBoundingClientRect().top + reader.scrollTop - offset
+    reader.scrollTo({ top })
+    if (focus) target.focus({ preventScroll: true })
+    return true
+  }, [articleRef, scrollRef])
+
+  const followFragment = useCallback((hash: string) => {
+    if (!scrollToFragment(hash, true)) return false
+    if (window.location.hash !== hash) window.history.pushState(window.history.state, "", hash)
+    return true
+  }, [scrollToFragment])
+
+  const onArticleClick = useCallback((event: MouseEvent<HTMLElement>) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const link = event.target instanceof Element ? event.target.closest("a") : null
+    const hash = link?.getAttribute("href")
+    if (hash?.startsWith("#") && followFragment(hash)) event.preventDefault()
+  }, [followFragment])
+
+  useEffect(() => {
+    const reader = scrollRef.current
+    if (!ready || !reader) return
+    const article = articleRef.current
+    const headings = Array.from(article?.querySelectorAll<HTMLElement>("[data-project-heading]") ?? [])
+    setHeadingTree(getHeadingTree(headings))
+
+    let frame = 0
+    function update() {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        if (!reader) return
+        const distance = reader.scrollHeight - reader.clientHeight
+        setProgress(distance > 0 ? Math.max(0, Math.min(100, reader.scrollTop / distance * 100)) : 0)
+        let active = ""
+        const readingLine = reader.getBoundingClientRect().top + 58
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top > readingLine) break
+          active = heading.id
+        }
+        if (distance > 0 && reader.scrollTop >= distance - 1 && active) {
+          active = headings[headings.length - 1].id
+        }
+        setActiveId(active)
+      })
     }
 
-    if (stack.length === 0) {
-      // Top-level heading
-      root.push(node)
-    } else {
-      // Child heading
-      const parent = stack[stack.length - 1]
-      node.parent = parent
-      parent.children.push(node)
+    function restoreFragment() {
+      if (window.location.hash) scrollToFragment(window.location.hash, false)
+      else reader?.scrollTo({ top: 0 })
+      update()
     }
 
-    stack.push(node)
-  })
+    if (article && window.location.hash) restoreFragment()
+    reader.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("hashchange", restoreFragment)
+    const resize = new ResizeObserver(update)
+    resize.observe(reader)
+    if (article) resize.observe(article)
+    update()
+    return () => {
+      reader.removeEventListener("scroll", update)
+      window.removeEventListener("hashchange", restoreFragment)
+      resize.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [markdownContent, ready, articleRef, scrollRef, scrollToFragment])
 
-  return root
+  return { headingTree, activeId, progress, followFragment, onArticleClick }
 }
